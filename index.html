@@ -210,7 +210,9 @@ body.th-dark{--sea:#1d3550;--land:#3a3550;--land2:#4a4060;--landE:#5d5478}
 .fixgo{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--coral) 25%,transparent)}}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
 .vcard{border:2px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);color:var(--ink);cursor:pointer;padding:0;font:inherit;transition:transform .15s}.vcard:hover{transform:translateY(-3px)}
-.vth{position:relative}.vth svg{display:block;width:100%;height:auto}.vplay{position:absolute;inset:0;display:grid;place-items:center;font-size:42px;color:#fff;text-shadow:0 2px 10px #0006}.vok{position:absolute;top:8px;right:8px;background:var(--ok);color:#fff;border-radius:99px;padding:2px 9px;font-weight:700}
+.vth{position:relative}
+.vstage{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:18px;background:#fbf3ea}.vzoom{position:absolute;inset:0;will-change:transform}.vzoom .p3d{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}.vchib{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.vfr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vttl{position:absolute;left:50%;top:12%;transform:translateX(-50%);background:rgba(255,255,255,.9);border-radius:16px;padding:8px 18px;text-align:center;transition:opacity .6s;box-shadow:0 6px 18px rgba(60,30,60,.15);pointer-events:none;color:#2f2840}.vttl b{display:block;font-size:22px}.vttl span{font-size:13px;color:#6d5d6b}.vth svg{display:block;width:100%;height:auto}.vplay{position:absolute;inset:0;display:grid;place-items:center;font-size:42px;color:#fff;text-shadow:0 2px 10px #0006}.vok{position:absolute;top:8px;right:8px;background:var(--ok);color:#fff;border-radius:99px;padding:2px 9px;font-weight:700}
 .vscr{position:relative;border-radius:20px;overflow:hidden;border:2px solid var(--line)}.vscene{display:block;width:100%;height:auto}
 .vscene .talk{animation:talk .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}@keyframes talk{to{transform:translateY(-6px)}}
 .vscene .vbub .d1,.vscene .vbub .d2,.vscene .vbub .d3{animation:tdot 1s infinite}.vscene .vbub .d2{animation-delay:.15s}.vscene .vbub .d3{animation-delay:.3s}
@@ -1305,7 +1307,7 @@ kH:'214 bộ thủ',kD:'Đủ 214 bộ thủ Khang Hi, xếp theo số nét. B�
 ntH:'Sổ tay tiếng Trung của bạn',ntD:'Từ sổ ghi chép bạn gửi: câu hay dùng, cặp từ dễ nhầm, cấu trúc, thành ngữ và từ vựng. Pinyin được chuẩn hoá lại, chỗ viết nhầm chữ đã được sửa và đánh dấu. Bấm vào chữ để nghe, bấm ＋ để đưa vào ôn tập.',ntSayT:'Câu hay dùng',ntCmp:'Từ dễ nhầm',ntGram:'Cấu trúc',ntIdi:'Thành ngữ',ntWords:'Từ vựng',ntAll:'Tất cả',ntHsk:'Có trong lộ trình HSK',ntFixed:'Đã sửa',ntMine:'Đang ôn',ntPh:'Tìm chữ Hán, pinyin hoặc nghĩa…',ntSay:'Nghe',ntAdd:'Thêm vào ôn tập',ntAdded:'Đã thêm vào sổ ôn tập',ntFix:'sửa từ {0}',ntFixT:'Trong ghi chép gốc viết là {0}',ntMore:'Xem thêm {0} từ',ntQuiz:'Đố nhanh 10 câu',hubN:'{0} từ, {1} câu từ ghi chép của bạn',hubK:'Đủ 214 bộ, tìm kiếm, đố vui',hubL:'Ghép bộ gợi nghĩa với phần gợi âm',hubB:'10 truyện tranh có pinyin',hubV:'{0} phim hội thoại có phụ đề',
 fxGo:'Vòng sửa sai ({0} câu)',fxH:'Vòng sửa sai',fxLeft:'Còn {0} câu',fxQ:'Chọn đúng từ',fxAgain:'Câu này sẽ quay lại cuối vòng.',fxDone:'Đã sửa xong {0} câu sai!',fxDoneP:'Lần này bạn đúng hết ngay. Não đã nhớ rồi đó!',fxDoneW:'Sai thêm {0} lần nhưng bạn đã làm đúng hết. Những câu này sẽ quay lại trong lịch ôn.',fxMap:'Xem bản đồ',
 trH:'Bản đồ hành trình',trD:'Mỗi câu trả lời đúng đưa máy bay đi thêm một chặng. Tới thành phố mới là bạn được đóng dấu hộ chiếu và mở khóa một điều thú vị về nơi đó.',trArr:'Đã tới {0}!',trTo:'→ {0} · còn {1} câu',trNext:'Chặng tiếp theo: {0}',trNeed:'Còn {0} câu trả lời đúng nữa là tới.',trEnd:'Bạn đã đi hết hành trình! 🎉',trPlay:'Học tiếp để bay',trBeen:'Đã đóng dấu',trLocked:'Chưa tới. Trả lời đúng để bay tới đây.',trHow:'Câu đúng ở bài học, trò chơi, ôn tập, bếp, video và vòng sửa sai đều tính.',
-vdH:'Video có phụ đề',vdD:'Phim hội thoại ngắn: nhân vật nói, phụ đề chữ Hán + pinyin + nghĩa chạy theo từng câu. Bấm vào từng từ để xem nghĩa, nghe lại, xem cách viết hoặc lưu vào sổ tay.',vdLines:'{0} câu',vdNote:'Đây là phim hoạt hình do app dựng, giọng đọc của thiết bị. Video thật trên YouTube không nhúng được trong app này.',vdOnlyZh:'Hiện mới có video tiếng Trung. Thêm tiếng Trung trong Cài đặt để xem.',vdPlay:'Phát',vdPause:'Dừng',vdRep:'Nghe lại câu',vdTr:'Dịch',vdShadow:'Nhại theo',vdSave:'Lưu từ',vdSaved:'Đã lưu',vdSavedT:'Đã lưu vào Sổ tay, mai sẽ ôn.',vdQ:'Nghe hiểu',vdQD:'Nghe câu này rồi chọn nghĩa đúng.',vdDone:'Xong video! Đúng {0}/{1} câu.',
+vdH:'Video có phụ đề',vdD:'Phim hoạt hình ngắn: gấu trúc và chó con đi vào từng tình huống, nét mặt và động tác đổi theo câu thoại. Phụ đề chữ Hán + pinyin + nghĩa chạy theo từng câu. Bấm vào từng từ để xem nghĩa, nghe lại, xem cách viết hoặc lưu vào sổ tay.',vdLines:'{0} câu',vdNote:'Đây là phim hoạt hình do app dựng, giọng đọc của thiết bị. Video thật trên YouTube không nhúng được trong app này.',vdOnlyZh:'Hiện mới có video tiếng Trung. Thêm tiếng Trung trong Cài đặt để xem.',vdPlay:'Phát',vdPause:'Dừng',vdRep:'Nghe lại câu',vdTr:'Dịch',vdShadow:'Nhại theo',vdSave:'Lưu từ',vdSaved:'Đã lưu',vdSavedT:'Đã lưu vào Sổ tay, mai sẽ ôn.',vdQ:'Nghe hiểu',vdQD:'Nghe câu này rồi chọn nghĩa đúng.',vdDone:'Xong video! Đúng {0}/{1} câu.',
 navPath:'Lộ trình',pathH:'Lộ trình học',pathD:'Đi từng cấp như có giáo viên dẫn: biết mình đang ở đâu, cần làm được gì, học từ nào, ngữ pháp nào, rồi tự kiểm tra để lên cấp.',pathHere:'Bạn đang ở đây',pathPassed:'Đã qua',pathW:'~{0} từ',pathC:'~{0} chữ',pathHr:'~{0} giờ học',pathSetCur:'Chọn làm cấp hiện tại',pathSetDone:'Đã chọn {0} làm cấp hiện tại.',pathCan:'Sau cấp này bạn làm được',pathSkills:'Kỹ năng cần luyện ở cấp này',pathGram:'Ngữ pháp trọng tâm',pathAskG:'Nhờ {0} giảng',pathAskQ:'Giảng giúp mình cấu trúc "{0}" trong {1} ở trình độ {2}: dùng khi nào, công thức, 3 câu ví dụ có phiên âm, và lỗi người học hay mắc. Cuối cùng cho mình 2 câu để tự đặt.',pathScript:'Chữ viết cần nắm',pathWords:'Từ tiêu biểu của cấp',pathLearn:'Học {0} từ cấp này',pathAllIn:'Đã học hết từ tiêu biểu',pathMore:'Xem tất cả {0} từ',pathLess:'Thu gọn',pathCheck:'Kiểm tra lên cấp',pathBack:'Về lộ trình',
 genH:'Thêm từ với trợ lý',genD:'Mỗi cấp chỉ có vài từ tiêu biểu. Trợ lý soạn thêm 8 từ đúng trình độ {0}, kèm câu ví dụ, rồi đưa vào sổ ôn tập.',genPh:'Chủ đề (không bắt buộc): công việc, ẩm thực, cảm xúc…',genGo:'Soạn 8 từ',genBusy:'Đang soạn…',genNo:'Phần này cần trợ lý trực tuyến (không có ở bản offline).',genDone:'Đã thêm {0} từ vào Sổ tay. Ngày mai sẽ ôn lại.',
 sciH:'Vì sao học theo thứ tự này?',sciD:'App dựa trên các cách học đã được nghiên cứu nhiều:',
@@ -1403,7 +1405,7 @@ kH:'214 radicals',kD:'All 214 Kangxi radicals by stroke count. Starred ones are 
 ntH:'Your Chinese notebook',ntD:'From the notes you shared: everyday phrases, easily confused words, structures, idioms and vocabulary. Pinyin was regenerated and miswritten characters were fixed and marked. Tap a word to hear it, tap ＋ to add it to reviews. Meanings are in Vietnamese.',ntSayT:'Phrases',ntCmp:'Confusables',ntGram:'Structures',ntIdi:'Idioms',ntWords:'Vocabulary',ntAll:'All',ntHsk:'In the HSK path',ntFixed:'Fixed',ntMine:'Reviewing',ntPh:'Search hanzi, pinyin or meaning…',ntSay:'Listen',ntAdd:'Add to reviews',ntAdded:'Added to your reviews',ntFix:'fixed from {0}',ntFixT:'Your original note had {0}',ntMore:'Show {0} more',ntQuiz:'Quick 10-question quiz',hubN:'{0} words and {1} phrases from your notes',hubK:'All 214, searchable, with a quiz',hubL:'Combine meaning and sound parts',hubB:'10 picture stories with pinyin',hubV:'{0} subtitled dialogues',
 fxGo:'Mistake round ({0})',fxH:'Mistake round',fxLeft:'{0} left',fxQ:'Pick the right word',fxAgain:'This one comes back at the end of the round.',fxDone:'All {0} mistakes fixed!',fxDoneP:'Right first time on all of them. Your brain has got them!',fxDoneW:'{0} more slips, but you got them all in the end. They will come back in your reviews.',fxMap:'See the map',
 trH:'Travel map',trD:'Every correct answer flies your plane a little further. Reach a new city to stamp your passport and unlock a fun fact about it.',trArr:'Arrived in {0}!',trTo:'→ {0} · {1} to go',trNext:'Next stop: {0}',trNeed:'{0} more correct answers to get there.',trEnd:'You finished the whole journey! 🎉',trPlay:'Keep learning to fly',trBeen:'Stamped',trLocked:'Not there yet. Answer correctly to fly here.',trHow:'Correct answers in lessons, games, reviews, the kitchen, videos and mistake rounds all count.',
-vdH:'Subtitled videos',vdD:'Short animated dialogues: characters speak while Chinese subtitles with pinyin and meanings follow each line. Tap any word to see its meaning, hear it, see how to write it or save it.',vdLines:'{0} lines',vdNote:'These are animations made by the app, voiced by your device. Real YouTube videos cannot be embedded here.',vdOnlyZh:'Only Chinese videos so far. Add Chinese in Settings to watch.',vdPlay:'Play',vdPause:'Pause',vdRep:'Replay line',vdTr:'Translation',vdShadow:'Shadowing',vdSave:'Save word',vdSaved:'Saved',vdSavedT:'Saved to your Notebook for review tomorrow.',vdQ:'Listening check',vdQD:'Listen, then pick the right meaning.',vdDone:'Video done! {0}/{1} correct.',
+vdH:'Subtitled videos',vdD:'Short cartoons: a panda and a puppy act out each situation, their faces and moves changing with every line. Chinese subtitles with pinyin and meanings follow each line. Tap any word to see its meaning, hear it, see how to write it or save it.',vdLines:'{0} lines',vdNote:'These are animations made by the app, voiced by your device. Real YouTube videos cannot be embedded here.',vdOnlyZh:'Only Chinese videos so far. Add Chinese in Settings to watch.',vdPlay:'Play',vdPause:'Pause',vdRep:'Replay line',vdTr:'Translation',vdShadow:'Shadowing',vdSave:'Save word',vdSaved:'Saved',vdSavedT:'Saved to your Notebook for review tomorrow.',vdQ:'Listening check',vdQD:'Listen, then pick the right meaning.',vdDone:'Video done! {0}/{1} correct.',
 navPath:'Roadmap',pathH:'Learning roadmap',pathD:'Go level by level as if a teacher were guiding you: see where you are, what you should be able to do, which words and grammar to learn, then test yourself to move up.',pathHere:'You are here',pathPassed:'Passed',pathW:'~{0} words',pathC:'~{0} characters',pathHr:'~{0} study hours',pathSetCur:'Make this my level',pathSetDone:'{0} is now your current level.',pathCan:'After this level you can',pathSkills:'Skills to practise at this level',pathGram:'Key grammar',pathAskG:'Ask {0} to explain',pathAskQ:'Please explain the pattern "{0}" in {1} at {2} level: when to use it, the formula, 3 example sentences with romanization, and common learner mistakes. Then give me 2 sentences to make myself.',pathScript:'Writing to master',pathWords:'Key words for this level',pathLearn:'Learn {0} words from this level',pathAllIn:'All key words learned',pathMore:'Show all {0} words',pathLess:'Show less',pathCheck:'Level check',pathBack:'Back to roadmap',
 genH:'More words with your buddy',genD:'Each level lists only a few key words. Your buddy writes 8 more at {0} level, with example sentences, and adds them to your review schedule.',genPh:'Topic (optional): work, food, feelings…',genGo:'Make 8 words',genBusy:'Writing…',genNo:'This needs the online assistant (not available offline).',genDone:'Added {0} words to your Notebook. They come back for review tomorrow.',
 sciH:'Why this order?',sciD:'The app follows well-researched ways of learning:',
@@ -4227,6 +4229,186 @@ function sceneSVG(sc,who,talk){
  <g class="${who===0&&talk?'talk':''}" transform="translate(560,170)"><ellipse cx="65" cy="160" rx="55" ry="10" fill="#000" opacity=".12"/><rect x="25" y="70" width="80" height="85" rx="30" fill="#ff8fab"/><circle cx="65" cy="55" r="42" fill="#ffd9c2"/><path d="M23 50c0-30 20-45 42-45s42 15 42 45c-10-14-24-20-42-20s-32 6-42 20z" fill="#3b2a3a"/><circle cx="50" cy="58" r="5" fill="#333"/><circle cx="80" cy="58" r="5" fill="#333"/><path d="M55 75q10 ${who===0&&talk?12:6} 20 0" stroke="#c0396b" stroke-width="4" fill="${who===0&&talk?'#c0396b':'none'}" stroke-linecap="round"/><circle cx="42" cy="70" r="6" fill="#ff9ab0" opacity=".6"/><circle cx="88" cy="70" r="6" fill="#ff9ab0" opacity=".6"/></g>
  ${talk?`<g class="vbub" transform="translate(${who===0?470:250},${who===0?60:70})"><path d="M0 0h120a20 20 0 0 1 20 20v30a20 20 0 0 1-20 20H${who===0?90:40}l${who===0?20:-20} 22-6-22H0a20 20 0 0 1-20-20V20A20 20 0 0 1 0 0z" fill="#fff"/><circle cx="40" cy="35" r="6" fill="#999" class="d1"/><circle cx="60" cy="35" r="6" fill="#999" class="d2"/><circle cx="80" cy="35" r="6" fill="#999" class="d3"/></g>`:''}</svg>`;
 }
+/* ================= chibi film: a panda and a puppy act out each episode ================= */
+const CHB={panda:{fur:'#ffffff',dk:'#2b2b33',ln:'#2b2b33',acc:'#e8473f',ck:'#ff9db3'},pup:{fur:'#f2c27e',dk:'#b9783f',ln:'#8a5a3a',acc:'#4f8de0',ck:'#ff9db3',mz:'#fff8ee'}};
+function chibiSVG(k){const P=CHB[k],pd=k==='panda',lg=(c)=>`<g class="${c}" transform="translate(${c==='clL'?-15:15},-30)"><rect x="-10" y="-4" width="20" height="34" rx="10" fill="${pd?P.dk:P.fur}" stroke="${P.ln}" stroke-width="2.5"/>${pd?'':'<ellipse cx="0" cy="26" rx="9" ry="5" fill="#fff"/>'}</g>`,
+ arm=(c,x)=>`<g class="${c}" transform="translate(${x},-76)"><rect x="-9" y="-4" width="18" height="38" rx="9" fill="${pd?P.dk:P.fur}" stroke="${P.ln}" stroke-width="2.5"/>${pd?'':'<ellipse cx="0" cy="30" rx="7.5" ry="6" fill="#fff"/>'}<g class="cpr"></g></g>`;
+ return `<ellipse class="csh" cx="0" cy="0" rx="46" ry="9" fill="#2a1a30" opacity=".16"/><g class="cwp"></g><g class="cb">
+ ${pd?'':`<g class="ctl" transform="translate(-30,-58)"><path d="M0 0c-16-6-30 2-28 18 2 12 16 12 18 2" fill="none" stroke="${P.ln}" stroke-width="13" stroke-linecap="round"/><path d="M0 0c-16-6-30 2-28 18 2 12 16 12 18 2" fill="none" stroke="${P.fur}" stroke-width="8" stroke-linecap="round"/></g>`}
+ ${arm('caL',-30)}${lg('clL')}${lg('clR')}
+ <g class="cbo"><ellipse cx="0" cy="-58" rx="37" ry="35" fill="${P.fur}" stroke="${P.ln}" stroke-width="2.5"/>${pd?'<ellipse cx="5" cy="-52" rx="22" ry="20" fill="#f3f1f6"/>':`<ellipse cx="7" cy="-54" rx="20" ry="22" fill="${P.mz}"/>`}
+  ${pd?`<path d="M-31 -87q31 13 62 0l2 10q-33 14-66 0z" fill="${P.acc}"/><path d="M12 -80l9 24-13-5z" fill="${P.acc}"/>`:`<path d="M-29 -89q29 11 58 0l-25 27q-4 4-8 0z" fill="${P.acc}"/><circle cx="-8" cy="-81" r="2.5" fill="#fff"/><circle cx="9" cy="-83" r="2.5" fill="#fff"/>`}</g>
+ <g class="chd" transform="translate(0,-92)"><g class="chi">
+  ${pd?`<circle cx="-38" cy="-88" r="17" fill="${P.dk}"/><circle cx="40" cy="-88" r="17" fill="${P.dk}"/><circle cx="0" cy="-48" r="54" fill="${P.fur}" stroke="${P.ln}" stroke-width="2.5"/>`
+   :`<path d="M-40 -92c-24 -2-32 28-22 46 7 10 20 3 24-10z" fill="${P.dk}" stroke="${P.ln}" stroke-width="2.5" class="cer"/><path d="M44 -92c24 -2 32 28 22 46-7 10-20 3-24-10z" fill="${P.dk}" stroke="${P.ln}" stroke-width="2.5"/><circle cx="0" cy="-48" r="53" fill="${P.fur}" stroke="${P.ln}" stroke-width="2.5"/><ellipse cx="6" cy="-28" rx="27" ry="19" fill="${P.mz}"/>`}
+  <g class="cfc" transform="translate(4,-48)"></g></g></g>
+ ${arm('caR',30)}
+ <g class="cem" transform="translate(30,-222)"></g></g>`}
+/* faces: eyes, brows, mouth, cheeks */
+function chFace(k,x,talkOpen,blink){const pd=k==='panda',X=CHXP[x]||CHXP.neutral,E=pd?[[-18,-2],[22,-2]]:[[-16,-6],[24,-6]],M=pd?[2,26]:[4,24],ink='#2a1d22',lid=pd?'#1c1c24':'#f2c27e';
+ let s='';if(pd)E.forEach(([ex,ey],i)=>s+=`<ellipse cx="${ex+(i?1:-1)}" cy="${ey+2}" rx="15" ry="19" transform="rotate(${i?24:-24} ${ex} ${ey})" fill="#1c1c24"/>`);
+ const lk=X.ey==='up'?[0,-3]:[1.5,0],ey=blink&&!['happy','shy','heart','half','closed'].includes(X.ey)?'closed':X.ey;
+ E.forEach(([ex,ey2],i)=>{const st=pd?'#fff':ink;
+  if(ey==='happy')s+=`<path d="M${ex-8} ${ey2+3}Q${ex} ${ey2-8} ${ex+8} ${ey2+3}" fill="none" stroke="${st}" stroke-width="3.8" stroke-linecap="round"/>`;
+  else if(ey==='closed')s+=`<path d="M${ex-8} ${ey2}Q${ex} ${ey2+4} ${ex+8} ${ey2}" fill="none" stroke="${st}" stroke-width="3.4" stroke-linecap="round"/>`;
+  else if(ey==='shy')s+=i?`<path d="M${ex+6} ${ey2-6}L${ex-5} ${ey2}L${ex+6} ${ey2+6}" fill="none" stroke="${st}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>`:`<path d="M${ex-6} ${ey2-6}L${ex+5} ${ey2}L${ex-6} ${ey2+6}" fill="none" stroke="${st}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  else if(ey==='heart')s+=`<path transform="translate(${ex},${ey2}) scale(.95)" d="M0 8C-12 0-12-10-6-11c3 0 5 2 6 4 1-2 3-4 6-4 6 1 6 11-6 19z" fill="#ff4d6d" stroke="#fff" stroke-width="1.5"/>`;
+  else if(ey==='wide')s+=`<circle cx="${ex}" cy="${ey2}" r="${pd?10.5:9.5}" fill="#fff" stroke="${pd?'none':ink}" stroke-width="2"/><circle cx="${ex}" cy="${ey2}" r="3" fill="${ink}"/>`;
+  else{s+=pd?`<circle cx="${ex}" cy="${ey2}" r="8.6" fill="#fff"/><circle cx="${ex+lk[0]}" cy="${ey2+lk[1]}" r="5.8" fill="${ink}"/><circle cx="${ex+lk[0]-2}" cy="${ey2+lk[1]-2.5}" r="2.1" fill="#fff"/>`:`<ellipse cx="${ex+lk[0]*.6}" cy="${ey2+lk[1]*.6}" rx="7" ry="9" fill="${ink}"/><circle cx="${ex-2.2+lk[0]*.5}" cy="${ey2-3+lk[1]*.5}" r="2.7" fill="#fff"/><circle cx="${ex+2.1}" cy="${ey2+3}" r="1.2" fill="#fff"/>`;
+   if(ey==='star')s+=`<path transform="translate(${ex-1},${ey2-2})" d="M0-5L1.3-1.3 5 0 1.3 1.3 0 5-1.3 1.3-5 0-1.3-1.3z" fill="#fff"/>`;
+   if(ey==='half')s+=`<path d="M${ex-11} ${ey2-1}Q${ex} ${ey2-14} ${ex+11} ${ey2-1}Z" fill="${lid}"/><path d="M${ex-10} ${ey2-1}L${ex+10} ${ey2-1}" stroke="${st}" stroke-width="2.6" stroke-linecap="round"/>`}
+  if(X.tear&&i===0)s+=`<path class="ctear" d="M${ex+3} ${ey2+9}q-5 8 0 12 5-4 0-12z" fill="#7cc8f0" stroke="#fff" stroke-width="1"/>`});
+ const bc=pd?'#2b2b33':'#8a5a3a',B=X.br,by=-19;
+ E.forEach(([ex,ey2],i)=>{const y=ey2+by+(pd?-6:0),sgn=i?1:-1;
+  if(!B){if(!pd)s+=`<ellipse cx="${ex}" cy="${y+2}" rx="4.5" ry="3" fill="#fff8ee"/>`;return}
+  let d='';if(B==='up')d=i?`M${ex-7} ${y+1}Q${ex} ${y-7} ${ex+7} ${y-2}`:`M${ex-7} ${y+2}L${ex+7} ${y+2}`;else if(B==='up2')d=`M${ex-7} ${y+1}Q${ex} ${y-7} ${ex+7} ${y+1}`;else if(B==='worry'||B==='sad'){const k2=B==='sad'?6:4;d=i?`M${ex-7} ${y-k2}L${ex+7} ${y+2}`:`M${ex-7} ${y+2}L${ex+7} ${y-k2}`}else if(B==='angry')d=i?`M${ex-7} ${y+3}L${ex+7} ${y-4}`:`M${ex-7} ${y-4}L${ex+7} ${y+3}`;
+  s+=`<path d="${d}" fill="none" stroke="${bc}" stroke-width="3.4" stroke-linecap="round"/>`});
+ const [mx,my]=M;if(pd)s+=`<ellipse cx="${mx}" cy="${my-10}" rx="6.5" ry="4.5" fill="#1c1c24"/>`;else s+=`<path d="M${mx-6} ${my-15}q6-4 12 0q-1 6-6 7q-5-1-6-7z" fill="#2a1d22"/>`;
+ let mo=X.mo;if(talkOpen)mo=X.tk||(['frown','wavy','flat'].includes(mo)?'o':'open');
+ const mi='#3a2430',mf='#7a2d3a',tg='#ff8fa3';
+ s+={smile:`<path d="M${mx-7} ${my}Q${mx} ${my+6} ${mx+7} ${my}" fill="none" stroke="${mi}" stroke-width="2.8" stroke-linecap="round"/>`,
+  open:`<path d="M${mx-8} ${my-1}Q${mx} ${my+14} ${mx+8} ${my-1}Z" fill="${mf}" stroke="${mi}" stroke-width="2.2" stroke-linejoin="round"/><path d="M${mx-4} ${my+6}q4-4 8 0q-4 4-8 0z" fill="${tg}"/>`,
+  D:`<path d="M${mx-11} ${my-2}Q${mx} ${my+20} ${mx+11} ${my-2}Z" fill="${mf}" stroke="${mi}" stroke-width="2.2" stroke-linejoin="round"/><path d="M${mx-6} ${my+8}q6-5 12 0q-6 6-12 0z" fill="${tg}"/>`,
+  o:`<ellipse cx="${mx}" cy="${my+2}" rx="4" ry="5" fill="${mf}" stroke="${mi}" stroke-width="2"/>`,
+  O:`<ellipse cx="${mx}" cy="${my+4}" rx="7" ry="9.5" fill="${mf}" stroke="${mi}" stroke-width="2.2"/>`,
+  frown:`<path d="M${mx-7} ${my+5}Q${mx} ${my-3} ${mx+7} ${my+5}" fill="none" stroke="${mi}" stroke-width="2.8" stroke-linecap="round"/>`,
+  wavy:`<path d="M${mx-9} ${my+1}q2.2-3 4.5 0t4.5 0t4.5 0t4.5 0" fill="none" stroke="${mi}" stroke-width="2.6" stroke-linecap="round"/>`,
+  flat:`<path d="M${mx-6} ${my+1}L${mx+6} ${my+1}" stroke="${mi}" stroke-width="2.8" stroke-linecap="round"/>`,
+  tongue:`<path d="M${mx-8} ${my-1}Q${mx} ${my+10} ${mx+8} ${my-1}" fill="none" stroke="${mi}" stroke-width="2.6" stroke-linecap="round"/><path d="M${mx+1} ${my+4}q0 9 5 9 5 0 4-9z" fill="${tg}" stroke="${mi}" stroke-width="1.8"/>`}[mo]||'';
+ const ck=pd?[[-34,18],[38,18]]:[[-30,14],[38,14]];ck.forEach(([cx,cy])=>{s+=`<ellipse cx="${cx}" cy="${cy}" rx="9" ry="5.5" fill="#ff9db3" opacity="${X.bl?.62:.34}"/>`;if(X.bl===2)s+=`<path d="M${cx-5} ${cy+2}l3-5M${cx} ${cy+2}l3-5M${cx+5} ${cy+2}l3-5" stroke="#e86a8a" stroke-width="1.6" stroke-linecap="round"/>`});
+ return s}
+const CHXP={neutral:{ey:'norm',mo:'smile'},happy:{ey:'happy',mo:'open',tk:'open',bl:1},excited:{ey:'star',mo:'D',tk:'D',bl:1,em:'spark'},ask:{ey:'norm',br:'up',mo:'o',tk:'o',em:'q'},think:{ey:'up',br:'worry',mo:'flat',em:'think'},
+ shock:{ey:'wide',br:'up2',mo:'O',tk:'O',em:'ex'},sad:{ey:'norm',br:'sad',mo:'frown',tear:1,em:'gloom'},worry:{ey:'norm',br:'worry',mo:'wavy',em:'sweat'},shy:{ey:'shy',mo:'wavy',bl:2,em:'sweat'},
+ love:{ey:'heart',mo:'open',bl:2,em:'heart'},idea:{ey:'star',br:'up',mo:'open',em:'idea'},tired:{ey:'half',mo:'flat',em:'zzz'},yum:{ey:'happy',mo:'tongue',bl:1,em:'note'},laugh:{ey:'shy',mo:'D',tk:'D',bl:1,em:'note'},no:{ey:'norm',br:'worry',mo:'frown'}};
+function chEmote(k){const t=(s,y,c,sz)=>`<text y="${y}" text-anchor="middle" font-size="${sz}" font-weight="900" fill="${c}" stroke="#fff" stroke-width="4" paint-order="stroke" font-family="Nunito,system-ui,sans-serif">${s}</text>`;
+ return {q:`<g class="ep"><circle r="19" fill="#fff" stroke="#3a2430" stroke-width="2.5"/>${t('?',10,'#e8473f',28)}</g>`,
+  ex:`<g class="ep"><path d="M-22-14l-8-8M22-14l8-8M-26 4h-10M26 4h10" stroke="#ff5a5a" stroke-width="3.5" stroke-linecap="round"/>${t('!',14,'#ff5a5a',44)}</g>`,
+  heart:[0,1,2].map(i=>`<path class="er" data-i="${i}" transform="translate(${(i-1)*22},0)" d="M0 9C-13 0-13-11-6-12c3 0 5 2 6 4 1-2 3-4 6-4 7 1 7 12-6 21z" fill="${i===1?'#ff4d6d':'#ff8fab'}" stroke="#fff" stroke-width="2"/>`).join(''),
+  sweat:`<g class="ed" transform="translate(30,74)"><path d="M0-14q-10 14-6 20 6 6 12 0 4-6-6-20z" fill="#8fd3f5" stroke="#fff" stroke-width="2"/></g>`,
+  think:`<g class="ep"><ellipse rx="30" ry="18" fill="#fff" stroke="#3a2430" stroke-width="2.5"/><circle cx="-11" r="3.6" fill="#3a2430"/><circle r="3.6" fill="#3a2430"/><circle cx="11" r="3.6" fill="#3a2430"/><circle cx="-24" cy="26" r="5" fill="#fff" stroke="#3a2430" stroke-width="2"/></g>`,
+  spark:[0,1,2].map(i=>`<path class="es" data-i="${i}" transform="translate(${[-28,6,30][i]},${[6,-14,10][i]})" d="M0-11L3-3 11 0 3 3 0 11-3 3-11 0-3-3z" fill="#ffd24d" stroke="#fff" stroke-width="1.5"/>`).join(''),
+  note:[0,1].map(i=>`<g class="er" data-i="${i}" transform="translate(${i?18:-14},0)">${t(i?'♫':'♪',10,'#7a6ad0',28)}</g>`).join(''),
+  zzz:[0,1,2].map(i=>`<g class="er" data-i="${i}" transform="translate(${i*12},0)">${t('z',8,'#6b7fd8',18+i*5)}</g>`).join(''),
+  idea:`<g class="ep"><path d="M-16-26l-6-6M16-26l6-6M0-32v-9M-24-6h-8M24-6h8" stroke="#ffc42e" stroke-width="3.5" stroke-linecap="round"/><circle cy="-6" r="15" fill="#ffe066" stroke="#e0a400" stroke-width="2.5"/><rect x="-7" y="8" width="14" height="10" rx="3" fill="#b9b2c9"/></g>`,
+  gloom:`<g class="ep"><path d="M-20 4q-8 0-8-8 0-9 10-9 3-8 12-8 10 0 12 9 10 0 10 8 0 8-9 8z" fill="#b8c3d9" stroke="#fff" stroke-width="2"/><path d="M-12 14l-3 7M0 14l-3 7M12 14l-3 7" stroke="#7cc8f0" stroke-width="2.5" stroke-linecap="round"/></g>`}[k]||''}
+const CHPR={cup:'<g transform="translate(0,36)"><rect x="-8" y="-14" width="16" height="18" rx="3" fill="#fff" stroke="#7a4a2a" stroke-width="2"/><rect x="-9" y="-17" width="18" height="5" rx="2" fill="#c98b5a"/><path d="M8-9q6 0 6 5t-6 5" fill="none" stroke="#7a4a2a" stroke-width="2"/></g>',
+ phone:'<g transform="translate(0,36)"><rect x="-7" y="-14" width="14" height="24" rx="3" fill="#2b2b33"/><rect x="-5" y="-11" width="10" height="16" rx="1.5" fill="#8fd3f5"/></g>',
+ ticket:'<g transform="translate(2,38) rotate(-12)"><rect x="-13" y="-8" width="26" height="16" rx="2" fill="#fff6d6" stroke="#c98b5a" stroke-width="1.8"/><path d="M5-8v16" stroke="#c98b5a" stroke-dasharray="2 2"/><rect x="-10" y="-4" width="12" height="3" fill="#e8473f"/></g>',
+ gift:'<g transform="translate(0,40)"><rect x="-12" y="-12" width="24" height="20" rx="3" fill="#ff8fab" stroke="#c0396b" stroke-width="2"/><path d="M0-12v20M-12-3h24" stroke="#ffe066" stroke-width="3"/><path d="M0-12q-8-8-10-2t10 2q8-8 10-2t-10 2" fill="#ffe066"/></g>',
+ map:'<g transform="translate(0,38)"><path d="M-14-10l9 3 9-3 9 3v18l-9-3-9 3-9-3z" fill="#fff6d6" stroke="#9a7b55" stroke-width="1.8"/><path d="M-8-2q6 6 12-2" stroke="#e8473f" stroke-width="2" fill="none" stroke-dasharray="2 2"/></g>',
+ bag:'<g transform="translate(0,46)"><path d="M-7-14q7-12 14 0" fill="none" stroke="#c0396b" stroke-width="2.5"/><path d="M-13-14h26l-3 22h-20z" fill="#ffb3c7" stroke="#c0396b" stroke-width="2"/></g>',
+ bowl:'<g transform="translate(0,36)"><path d="M-15-4h30q-2 14-15 14t-15-14z" fill="#fff" stroke="#e07a5f" stroke-width="2"/><path d="M-10-5q4-6 8 0 4-6 8 0" fill="none" stroke="#f2c26b" stroke-width="3"/><path d="M4-20l10 14M8-22l9 15" stroke="#9a6b4f" stroke-width="2.2"/></g>',
+ coin:'<g transform="translate(0,38)"><circle r="9" fill="#ffd24d" stroke="#d39a12" stroke-width="2"/><text y="4.5" text-anchor="middle" font-size="11" font-weight="900" fill="#b07a00">¥</text></g>',
+ camera:'<g transform="translate(0,38)"><rect x="-13" y="-9" width="26" height="18" rx="4" fill="#3a3a48"/><circle r="6" fill="#8fd3f5" stroke="#fff" stroke-width="2"/><rect x="-10" y="-13" width="8" height="5" rx="1.5" fill="#3a3a48"/></g>',
+ book:'<g transform="translate(0,38) rotate(-8)"><rect x="-12" y="-14" width="24" height="28" rx="2" fill="#5d74bd" stroke="#3a4a8a" stroke-width="2"/><rect x="-8" y="-9" width="16" height="4" fill="#fff" opacity=".8"/></g>',
+ umbrella:'<g transform="translate(0,36)"><path d="M0 0v-70" stroke="#5a3d3d" stroke-width="3"/><path d="M-52-66q52-46 104 0q-13-8-26 0-13-8-26 0-13-8-26 0-13-8-26 0z" fill="#7fb8ea" stroke="#3a6aa0" stroke-width="2.5"/></g>',
+ flower:'<g transform="translate(0,36)"><path d="M0 0v-16" stroke="#5fae7e" stroke-width="2.5"/><circle cy="-20" r="5" fill="#ffd24d"/>'+[0,72,144,216,288].map(a=>`<circle cx="${7*Math.cos(a*Math.PI/180)}" cy="${-20+7*Math.sin(a*Math.PI/180)}" r="5" fill="#ff8fab"/>`).join('')+'</g>'};
+const CHWP={suitcase:'<g transform="translate(-58,0)"><path d="M0-62v-14h18v14" fill="none" stroke="#5a3d3d" stroke-width="3"/><rect x="-12" y="-62" width="42" height="56" rx="7" fill="#f6a23a" stroke="#b9702a" stroke-width="2.5"/><path d="M-12-42h42M-12-26h42" stroke="#b9702a" stroke-width="2"/><circle cx="-4" cy="-2" r="4" fill="#3a3a48"/><circle cx="22" cy="-2" r="4" fill="#3a3a48"/></g>',
+ backpack:''};
+/* reading a line: what is the speaker feeling and doing? */
+const CHRULE=[[/\b(sorry|excuse me|my bad|apolog)/,'sorry'],[/\bthank/,'thanks'],[/\b(bye|see you|goodbye|good night)\b/,'bye'],[/\b(hello|hi|nice to meet|good morning|good afternoon|good evening|welcome)\b/,'hello'],
+ [/\b(i love|love you|miss you|like you|cute|so beautiful|so pretty|handsome|darling|sweetheart)\b/,'love'],[/(\?!|!\?|\bwow\b|\bno way\b|\boh no\b|\breally\?|too expensive|so expensive|what\?)/,'shock'],
+ [/\b(i see|got it|understand|now i know|that's why|oh[,!]|ah[,!])/,'idea'],[/\b(tired|sleepy|exhausted|so busy)\b/,'tired'],
+ [/\b(sad|cry|lost|sick|hurt|ill|fever|headache|stomach|bad news|late|worried|problem|forgot|broken|missed|cold\b)/,'sad'],[/\b(hungry|delicious|yummy|tasty|smells good)\b/,'yum'],[/\b(haha|funny|joke)\b/,'laugh'],
+ [/\b(great|awesome|cool|amazing|wonderful|yay|fantastic|let's|happy|fun|excited|congrat|birthday|perfect|beautiful|love it)\b/,'excited'],[/\b(no|not|don't|doesn't|can't|isn't|aren't|won't|never)\b/,'no'],[/\b(yes|ok|okay|sure|good|fine|of course|right|sounds good|alright|deal)\b/,'yes']];
+const CHBEAT={hello:{e:'happy',a:'wave',le:'happy',la:'wave'},bye:{e:'happy',a:'wave',le:'happy',la:'wave'},thanks:{e:'happy',a:'bow',le:'happy',la:'nod'},sorry:{e:'shy',a:'bow',le:'neutral',la:'nod'},
+ love:{e:'love',a:'hop',le:'shy',la:'idle',cam:'close'},shock:{e:'shock',a:'jumpback',le:'worry',la:'idle',cam:'close'},idea:{e:'idea',a:'point',le:'happy',la:'nod',cam:'close'},tired:{e:'tired',a:'slump',le:'worry',la:'idle'},
+ sad:{e:'sad',a:'slump',le:'worry',la:'lean',cam:'close'},yum:{e:'yum',a:'hop',le:'happy',la:'nod'},laugh:{e:'laugh',a:'laugh',le:'laugh',la:'laugh'},excited:{e:'excited',a:'jump',le:'happy',la:'clap',cam:'close'},
+ no:{e:'no',a:'shake',le:'think',la:'idle'},yes:{e:'happy',a:'nod',le:'happy',la:'idle'},ask:{e:'ask',a:'tilt',le:'think',la:'think',cam:'two'},talk:{e:'neutral',a:'talk',le:'neutral',la:'idle'}};
+const CHPRK=[[/\b(coffee|tea|milk|drink|juice|latte|water)\b/,'cup'],[/\b(phone|call|wechat|number|message|text me)\b/,'phone'],[/\b(ticket|passport|boarding|check in|check-in)\b/,'ticket'],[/\b(gift|present|birthday)\b/,'gift'],
+ [/\b(umbrella|rain)\b/,'umbrella'],[/\b(where is|how do i get|how to get|map|subway|station|turn left|turn right|go straight)\b/,'map'],[/\b(clothes|shirt|dress|shopping|bag|shoes)\b/,'bag'],[/\b(noodles|rice|dumpling|eat|food|dish|menu|hungry|delicious)\b/,'bowl'],
+ [/\b(how much|yuan|price|pay|cash|money|cheap|expensive|discount)\b/,'coin'],[/\b(photo|picture|camera)\b/,'camera'],[/\b(book|homework|exam|class|study|lesson)\b/,'book'],[/\b(flower|flowers)\b/,'flower']];
+const CHSTAFF=/(barista|waiter|waitress|staff|clerk|seller|vendor|shopkeeper|doctor|nurse|driver|receptionist|officer|teacher|agent|cashier|owner|chef|host|attendant|pharmacist|librarian|guide|boss|landlord)/i;
+function chPlan(e){const out=[],N=e.lines.length;e.lines.forEach((ln,k)=>{const en=(ln[3]||'').toLowerCase(),zh=lineText(ln);let tag='talk';
+  for(const [re,t2] of CHRULE)if(re.test(en)){tag=t2;break}
+  if(tag==='talk'&&/[？?]/.test(zh+en))tag='ask';if(tag==='talk'&&/[！!]/.test(zh)&&k>0)tag='excited';if(k===0&&tag==='talk')tag='hello';
+  let pr=null;for(const [re,p] of CHPRK)if(re.test(en)){pr=p;break}
+  const B=Object.assign({},CHBEAT[tag]);B.tag=tag;B.pr=pr;B.go=/\b(let's go|come with me|follow me|let's walk|this way)\b/.test(en);out.push(B)});
+ /* a little arc: whoever asked thinks while listening, then lights up when the answer helps */
+ for(let k=1;k<N;k++){const a=out[k-1],b=out[k];if(a.tag==='ask'&&e.lines[k][0]!==e.lines[k-1][0]&&['yes','talk','idea','hello'].includes(b.tag))b.le='idea'}
+ return out}
+let VS=null;
+function vsMake(e){const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,plan=chPlan(e),staff=CHSTAFF.test((e.castN&&e.castN[0]&&e.castN[0][1])||''),bag=['airport','hotel','station','taxi'].includes(e.scene)?'suitcase':null,rain=e.scene==='rain';
+ const root=document.createElement('div');root.className='vstage';
+ root.innerHTML=`<div class="vzoom">${scene3D(e.scene,-1,false,{noFrame:true,bgOnly:true})}<svg class="vchib" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><g class="vc" data-w="0">${chibiSVG('pup')}</g><g class="vc" data-w="1">${chibiSVG('panda')}</g></svg></div><svg class="vfr" viewBox="0 0 800 450" preserveAspectRatio="none"><path d="M0 0H800V450H0ZM22 22H778V428H22Z" fill="#fbf3ea" fill-rule="evenodd"/><rect x="22" y="22" width="756" height="406" rx="18" fill="none" stroke="${FRAMEFL[e.scene]||'#f7c3d3'}" stroke-width="8"/></svg><div class="vttl"><b>${esc(e.title[0])}</b><span>${esc(ui()==='en'?e.title[3]:e.title[2])}</span></div>`;
+ const zoom=root.querySelector('.vzoom'),p3=root.querySelector('.p3d'),ttl=root.querySelector('.vttl');
+ const C=[...root.querySelectorAll('.vc')].map((g,w)=>{const q=s=>g.querySelector(s);const kind=w?'panda':'pup';
+  const c={w,kind,g,cb:q('.cb'),hd:q('.chd'),fc:q('.cfc'),aL:q('.caL'),aR:q('.caR'),lL:q('.clL'),lR:q('.clR'),tl:q('.ctl'),em:q('.cem'),pr:q('.caR .cpr'),wp:q('.cwp'),sh:q('.csh'),
+   home:w?255:545,x:w?255:545,tx:w?255:545,face:w?1:-1,exp:'neutral',act:'idle',t0:0,emk:'',emT:0,fk:'',blink:0,nb:2+Math.random()*3,ph:Math.random()*6,prk:'',walk:0};
+  if(w&&bag)c.wp.innerHTML=CHWP[bag];if(rain){c.pr.innerHTML=CHPR.umbrella;c.prk='umbrella'}
+  return c});
+ let cam={z:1,x:400,tz:1,tx:400},talk=false,curI=-1,raf=0,t=0,last=performance.now(),started=false,fin=null,showT=true;
+ const setExp=(c,x)=>{c.exp=x;const em=(CHXP[x]||{}).em||'';if(em!==c.emk){c.emk=em;c.em.innerHTML=chEmote(em);c.emT=t}};
+ const setAct=(c,a)=>{c.act=a;c.t0=t};
+ const setProp=(c,p)=>{if(rain)return;if(p===c.prk)return;c.prk=p||'';c.pr.innerHTML=p?CHPR[p]:''};
+ function beat(i,fresh){const B=plan[i]||CHBEAT.talk,sp=e.lines[i][0],S=C[sp],Lc=C[1-sp];
+  setExp(S,B.e);setAct(S,fresh?B.a:'idle');setExp(Lc,B.le);setAct(Lc,fresh?B.la:'idle');if(B.pr)setProp(S,B.pr);
+  if(fresh&&!RM){if(B.a==='jumpback'||B.e==='shock')Lc.tx=Lc.home+(Lc.home>400?24:-24);else Lc.tx=Lc.home;
+   if(['love','excited','idea'].includes(B.tag))S.tx=S.home+(S.home<400?26:-26);else S.tx=S.home;
+   if(B.go){C.forEach(c=>{c.walk=t+2.2})}}
+  cam.tz=RM?1:B.cam==='close'?1.3:B.cam==='two'?1.12:1;cam.tx=B.cam==='close'?S.x:400}
+ function entrance(){if(RM)return;C.forEach(c=>{if(c.w===0&&staff)return;c.x=c.w?-90:890;c.tx=c.home});cam.z=1.05;cam.tz=1}
+ /* pose of one character at time t */
+ function pose(c){const u=t-c.t0,a=c.act,mv=Math.abs(c.tx-c.x)>1.5||c.walk>t;let y=0,lean=0,hr=0,hx=0,aL=10,aR=-10,lL=0,lR=0,tl=0,sq=1;
+  const br=RM?0:Math.sin(t*2.3+c.ph);y=br*1.6;aL=8+br*3;aR=-8-br*3;tl=Math.sin(t*(c.exp==='happy'||c.exp==='excited'?9:3)+c.ph)*(c.exp==='happy'||c.exp==='excited'?22:8);
+  if(!RM){
+   if(a==='talk'&&talk&&c===C[e.lines[curI]?e.lines[curI][0]:0]){aR=-24+Math.sin(u*6)*16;aL=14+Math.sin(u*5)*6;y-=Math.abs(Math.sin(u*6))*2}
+   if(a==='wave'){if(u<2.2){aR=-150+Math.sin(u*11)*24;hr=-6}}
+   if(a==='bow'){const k=u<1.4?Math.sin(Math.min(1,u/1.4)*Math.PI):0;lean=22*k;hr=10*k}
+   if(a==='nod'){if(u<1.3)hr=Math.sin(u*10)*9}
+   if(a==='shake'){if(u<1.3){hx=Math.sin(u*15)*4;hr=Math.sin(u*15)*7}}
+   if(a==='jump'){if(u<1.5){const j=Math.abs(Math.sin(u*Math.PI*2.4));y-=j*30;sq=1+(.08*(1-j))-(.04*j);aL=-120;aR=-130}}
+   if(a==='hop'){if(u<1){y-=Math.abs(Math.sin(u*Math.PI*2))*14}}
+   if(a==='jumpback'){if(u<.5){y-=Math.sin(u/.5*Math.PI)*18;aL=-60;aR=-70}else{aL=-30;aR=-40}}
+   if(a==='tilt'){hr=-12*Math.min(1,u*4);aR=-60}
+   if(a==='think'){hr=-7*Math.min(1,u*3);aR=-128;aL=6}
+   if(a==='point'){aR=-92+Math.sin(u*3)*4}
+   if(a==='slump'){lean=6;hr=9;aL=4;aR=-4}
+   if(a==='lean'){lean=-8*Math.min(1,u*2);aR=-50}
+   if(a==='clap'){if(u<1.8){aL=-60+Math.sin(u*18)*22;aR=-62-Math.sin(u*18)*22}}
+   if(a==='laugh'){if(u<2){y-=Math.abs(Math.sin(u*13))*4;lean=-6;aL=-20;aR=-24}}
+   if(c.prk==='umbrella')aR=-150;else if(c.prk&&a==='idle')aR=-48;
+   if(mv){const s=Math.sin(t*11);lL=s*26;lR=-s*26;y-=Math.abs(s)*4;aL=10+s*20;aR=c.prk?aR:-10-s*20}}
+  if(Math.abs(c.tx-c.x)>1.5){const dir=Math.sign(c.tx-c.x);c.x+=dir*Math.min(Math.abs(c.tx-c.x),150*dtG);c.fd=dir}else c.fd=0;
+  const fc=c.fd?c.fd:(c.x<C[1-c.w].x?1:-1);c.face+=(fc-c.face)*.25;
+  c.g.setAttribute('transform',`translate(${c.x.toFixed(1)},404) scale(${(c.face).toFixed(3)},1) scale(.96)`);
+  c.cb.setAttribute('transform',`translate(0,${y.toFixed(1)}) rotate(${lean.toFixed(1)} 0 -20) scale(${(2-sq).toFixed(3)},${sq.toFixed(3)})`);
+  c.sh.setAttribute('rx',(46+y*.4).toFixed(1));
+  c.hd.setAttribute('transform',`translate(${hx.toFixed(1)},-92) rotate(${hr.toFixed(1)})`);
+  c.aL.setAttribute('transform',`translate(-30,-76) rotate(${(-aL).toFixed(1)})`);c.aR.setAttribute('transform',`translate(30,-76) rotate(${aR.toFixed(1)})`);
+  if(c.pr.firstChild&&c.prk!=='umbrella')c.pr.setAttribute('transform',`rotate(${(-aR).toFixed(1)} 0 36)`);else c.pr.removeAttribute('transform');
+  c.lL.setAttribute('transform',`translate(-15,-30) rotate(${lL.toFixed(1)})`);c.lR.setAttribute('transform',`translate(15,-30) rotate(${lR.toFixed(1)})`);
+  if(c.tl)c.tl.setAttribute('transform',`translate(-30,-58) rotate(${tl.toFixed(1)})`);
+  /* face: blink, mouth flaps while this one speaks */
+  if(t>c.nb){c.blink=t+.14;c.nb=t+2.5+Math.random()*3}
+  const spk=talk&&e.lines[curI]&&e.lines[curI][0]===c.w,open=spk&&!RM&&Math.sin(t*21)>-.1,fk=c.exp+(open?1:0)+(t<c.blink?'b':'');
+  if(fk!==c.fk){c.fk=fk;c.fc.innerHTML=chFace(c.kind,c.exp,open,t<c.blink)}
+  /* emote: pop in, then float */
+  const eu=t-c.emT,pop=RM?1:Math.min(1,eu*5)*(1+.25*Math.sin(Math.min(1,eu*5)*Math.PI));c.em.setAttribute('transform',`translate(${(c.face<0?-30:30)},${(-222+(RM?0:Math.sin(t*3)*3)).toFixed(1)}) scale(${(pop*(c.face<0?-1:1)).toFixed(3)},${pop.toFixed(3)})`);
+  c.em.querySelectorAll('.er').forEach(n=>{const i=+n.dataset.i,k=((t*.8+i*.33)%1);n.setAttribute('opacity',(1-k).toFixed(2));const tr=n.getAttribute('transform').replace(/translate\(([^,]+),[^)]*\)/,`translate($1,${(-k*40).toFixed(1)})`);n.setAttribute('transform',tr)});
+  c.em.querySelectorAll('.es').forEach(n=>{const i=+n.dataset.i,s=.6+.5*Math.abs(Math.sin(t*4+i*2));n.setAttribute('transform',n.getAttribute('transform').replace(/ scale\([^)]*\)/,'')+` scale(${s.toFixed(2)})`)});
+  const dr=c.em.querySelector('.ed');if(dr)dr.setAttribute('transform',`translate(30,${(74+((t*20)%14)).toFixed(1)})`)}
+ let dtG=0;
+ function frame(now){raf=0;if(!root.isConnected)return;dtG=Math.min(.05,(now-last)/1000);last=now;t+=dtG;
+  C.forEach(pose);
+  cam.z+=(cam.tz-cam.z)*.06;cam.x+=(cam.tx-cam.x)*.06;
+  zoom.style.transform=`scale(${cam.z.toFixed(4)})`;zoom.style.transformOrigin=`${(cam.x/8).toFixed(2)}% 62%`;
+  const walking=C.some(c=>c.walk>t);if(p3)p3.style.perspectiveOrigin=`${(50+(walking?Math.sin(t*.6)*0:0)+(cam.x-400)/16).toFixed(1)}% 45%`;
+  if(p3)p3.style.setProperty('--ry',walking?`${(Math.sin(t*1.1)*2.5).toFixed(2)}deg`:'0deg');
+  ttl.style.opacity=showT?'1':'0';
+  if(fin&&t>fin.t){const f=fin;fin=null;f.res()}
+  raf=requestAnimationFrame(frame)}
+ C.forEach(c=>{setExp(c,'neutral');c.fc.innerHTML=chFace(c.kind,'neutral',false,false)});
+ raf=requestAnimationFrame(frame);
+ return {id:e.id,el:root,
+  sync(i,tk,play){if(play||tk)showT=false;if(tk&&!talk){if(i===0&&!started){started=true;entrance()}curI=i;beat(i,true)}else if(i!==curI){curI=i;beat(i,false)}talk=tk;if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}},
+  finale(){return new Promise(res=>{if(RM)return res();const L0=plan[plan.length-1]||{};talk=false;
+   if(L0.tag==='bye'){C.forEach(c=>{setExp(c,'happy');setAct(c,'wave')});setTimeout(()=>{const s=C[1];s.tx=-120},900);fin={t:t+2.6,res}}
+   else{C.forEach(c=>{setExp(c,'excited');setAct(c,c.w?'jump':'clap')});cam.tz=1;cam.tx=400;fin={t:t+2.2,res}}})},
+  dispose(){cancelAnimationFrame(raf);root.remove()}}}
+function vsMount(e){if(!VS||VS.id!==e.id){if(VS)VS.dispose();VS=vsMake(e)}const h=document.getElementById('vsHost');if(h&&VS.el.parentNode!==h)h.appendChild(VS.el);VS.sync(vd.i,!!vd.talk,!!vd.play)}
+function chibiThumb(){return `<svg class="vchib" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><g transform="translate(560,404) scale(-1,1) scale(.96)">${chibiSVG('pup').replace('<g class="cfc" transform="translate(4,-48)"></g>',`<g class="cfc" transform="translate(4,-48)">${chFace('pup','happy',false,false)}</g>`)}</g><g transform="translate(250,404) scale(.96)">${chibiSVG('panda').replace('<g class="cfc" transform="translate(4,-48)"></g>',`<g class="cfc" transform="translate(4,-48)">${chFace('panda','neutral',false,false)}</g>`)}</g></svg>`}
+
 function renderVideo(){
  view='video';renderTabs();mateShow(false);
  const has=P().langs.filter(l=>VIDS[l]);
@@ -4234,7 +4416,7 @@ function renderVideo(){
  if(vd)return drawVideo();
  const l=has[0];
  app.innerHTML=`<div class="wrap play enter" style="max-width:1000px"><div class="ph"><h2>${t('vdH')}</h2></div><p class="mut" style="margin-top:-8px">${t('vdD')}</p>
- <div class="row" style="margin-bottom:10px">${['all','food','shop','travel','love','daily','feel'].map(k=>`<button class="chip" data-vt="${k}" aria-pressed="${(renderVideo.tp||'all')===k}">${t('vt_'+k)}</button>`).join('')}</div><div class="vgrid">${VIDS[l].map((e,i)=>((renderVideo.tp||'all')!=='all'&&!VTOP[renderVideo.tp].includes(e.id))?'':`<button class="vcard" data-vi="${i}"><div class="vth">${scene3D(e.scene,-1,false,{small:true,noFrame:true,name:e.cast[0]})}<span class="vplay">▶</span>${(S.vdone||{})[e.id]?`<span class="vok">✓</span>`:''}</div><div style="padding:10px 12px;text-align:left"><b lang="zh-CN" style="font-size:18px">${esc(e.title[0])}</b>${showRom('zh')?` <span class="small" style="color:var(--coral)">${esc(e.title[1])}</span>`:''}<div class="small mut">${esc(ui()==='en'?e.title[3]:e.title[2])} · <span class="lvb">${e.lv}</span> · ${t('vdLines',e.lines.length)}</div></div></button>`).join('')}</div>
+ <div class="row" style="margin-bottom:10px">${['all','food','shop','travel','love','daily','feel'].map(k=>`<button class="chip" data-vt="${k}" aria-pressed="${(renderVideo.tp||'all')===k}">${t('vt_'+k)}</button>`).join('')}</div><div class="vgrid">${VIDS[l].map((e,i)=>((renderVideo.tp||'all')!=='all'&&!VTOP[renderVideo.tp].includes(e.id))?'':`<button class="vcard" data-vi="${i}"><div class="vth">${scene3D(e.scene,-1,false,{small:true,noFrame:true,bgOnly:true})}${chibiThumb()}<span class="vplay">▶</span>${(S.vdone||{})[e.id]?`<span class="vok">✓</span>`:''}</div><div style="padding:10px 12px;text-align:left"><b lang="zh-CN" style="font-size:18px">${esc(e.title[0])}</b>${showRom('zh')?` <span class="small" style="color:var(--coral)">${esc(e.title[1])}</span>`:''}<div class="small mut">${esc(ui()==='en'?e.title[3]:e.title[2])} · <span class="lvb">${e.lv}</span> · ${t('vdLines',e.lines.length)}</div></div></button>`).join('')}</div>
  <p class="small mut">${t('vdNote')}</p></div>`;
  app.querySelectorAll('[data-vt]').forEach(b=>b.onclick=()=>{renderVideo.tp=b.dataset.vt;renderVideo()});
  app.querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{vd={l,e:VIDS[l][+b.dataset.vi],i:0,play:false,tr:true,rate:1,shadow:false,pop:null};drawVideo();scrollTo(0,0)});
@@ -4250,14 +4432,14 @@ async function vPlayFrom(i,once){
   if(once)break;
  }
  if(my!==vdTok||!vd)return;vd.play=false;vd.talk=false;
- if(!once&&vd.i>=vd.e.lines.length-1){(S.vdone=S.vdone||{})[vd.e.id]=td();save();vdQuiz();return}
+ if(!once&&vd.i>=vd.e.lines.length-1){(S.vdone=S.vdone||{})[vd.e.id]=td();save();if(VS&&VS.id===vd.e.id){await VS.finale();if(my!==vdTok||!vd)return}vdQuiz();return}
  drawVideo(true);
 }
 function drawVideo(soft){
  const e=vd.e,l=vd.l,ln=e.lines[vd.i],who=ln[0],nm=c=>ui()==='en'?c[1]:c[0],py=showRom(l);
  const sub=`<div class="vsub" lang="zh-CN">${ln[1].map((x,j)=>x[1]?`<button class="vtk ${vd.pop===j?'on':''}" data-tk="${j}"><ruby>${esc(x[0])}${py?`<rt>${esc(x[1])}</rt>`:''}</ruby></button>`:`<span class="vpn">${esc(x[0])}</span>`).join('')}</div>${vd.tr?`<div class="vtr">${esc(ui()==='en'?ln[3]:ln[2])}</div>`:''}`;
  const pop=vd.pop!=null&&ln[1][vd.pop]?(()=>{const x=ln[1][vd.pop],saved=(S.mine||[]).some(m=>m.l===l&&m.t===x[0]);return `<div class="vpop"><b lang="zh-CN" style="font-size:28px">${esc(x[0])}</b> <span style="color:var(--coral);font-weight:600">${esc(x[1])}</span><div>${esc(ui()==='en'?x[3]:x[2])}</div><div class="row" style="gap:6px;margin-top:6px"><button class="mini" id="vpS">${IC.spk} ${t('lvHear')}</button>${hasHan(x[0])?`<button class="mini" id="vpW">✍️ ${t('hwH')}</button>`:''}<button class="mini" id="vpA" ${saved?'disabled':''}>${saved?'✓ '+t('vdSaved'):'+ '+t('vdSave')}</button><button class="mini" id="vpX">${t('close')}</button></div></div>`})():'';
- const body=`<div class="vscr">${scene3D(e.scene,who,vd.talk,{name:e.cast[0]})}<div class="vname">${esc(nm(e.castN[who]))}</div><div class="vbar"><i style="width:${Math.round((vd.i+(vd.talk?.5:1))/e.lines.length*100)}%"></i></div></div>
+ const body=`<div class="vscr"><div id="vsHost"></div><div class="vname">${esc(nm(e.castN[who]))}</div><div class="vbar"><i style="width:${Math.round((vd.i+(vd.talk?.5:1))/e.lines.length*100)}%"></i></div></div>
   <div class="vsubw">${sub}${pop}</div>
   <div class="vctl"><button class="ib" id="vPrev" aria-label="prev">⏮</button><button class="btn pri" id="vPlay">${vd.play?'⏸ '+t('vdPause'):'▶ '+t('vdPlay')}</button><button class="ib" id="vNext" aria-label="next">⏭</button><button class="btn soft" id="vRep">🔁 ${t('vdRep')}</button>
    <span class="row" style="gap:4px">${[.6,.8,1].map(r=>`<button class="chip" data-vr="${r}" aria-pressed="${vd.rate===r}" style="min-height:36px;padding:4px 10px">${r}×</button>`).join('')}</span>
@@ -4266,8 +4448,9 @@ function drawVideo(soft){
  if(!soft||!document.getElementById('vRoot')){
   view='video';renderTabs();mateShow(false);
   app.innerHTML=`<div class="wrap play" style="max-width:900px"><div class="ph"><h2><span lang="zh-CN">${esc(e.title[0])}</span> <span class="small mut">${esc(ui()==='en'?e.title[3]:e.title[2])}</span></h2><button class="ib" id="quit" aria-label="${t('close')}">${IC.x}</button></div><div id="vRoot">${body}</div></div>`;
-  document.getElementById('quit').onclick=()=>{vStop();vd=null;renderVideo()};
+  document.getElementById('quit').onclick=()=>{vStop();vd=null;if(VS){VS.dispose();VS=null}renderVideo()};
  }else document.getElementById('vRoot').innerHTML=body;
+ vsMount(e);
  const g=id=>document.getElementById(id);
  g('vPlay').onclick=()=>{if(vd.play){vStop();drawVideo(true)}else{vd.pop=null;vPlayFrom(vd.i>=e.lines.length-1&&!vd.talk?0:vd.i)}};
  g('vPrev').onclick=()=>{vStop();vd.i=Math.max(0,vd.i-1);vd.pop=null;vPlayFrom(vd.i,true)};
@@ -4409,9 +4592,9 @@ function personSVG(name,talk){
 }
 function scene3D(sc,who,talk,o){
  o=o||{};const p=PAL[sc]||PAL.park,fl=FRAMEFL[sc]||'#f7c3d3',night=sc==='night';
- const bud=buddySVG(P().buddy).replace('<svg','<svg x="120" y="230" width="170" height="170"');
- const other=o.solo?'':`<g transform="translate(560,222)" class="${who===0&&talk?'talk':''}">${personSVG(o.name,who===0&&talk)}</g>`;
- const bub=talk&&!o.solo?`<g class="vbub" transform="translate(${who===0?470:250},${who===0?120:130})"><path d="M0 0h120a20 20 0 0 1 20 20v30a20 20 0 0 1-20 20H${who===0?90:40}l${who===0?20:-20} 22-6-22H0a20 20 0 0 1-20-20V20A20 20 0 0 1 0 0z" fill="#fff"/><circle cx="40" cy="35" r="6" fill="#999" class="d1"/><circle cx="60" cy="35" r="6" fill="#999" class="d2"/><circle cx="80" cy="35" r="6" fill="#999" class="d3"/></g>`:'';
+ const bud=o.bgOnly?'':buddySVG(P().buddy).replace('<svg','<svg x="120" y="230" width="170" height="170"');
+ const other=o.solo||o.bgOnly?'':`<g transform="translate(560,222)" class="${who===0&&talk?'talk':''}">${personSVG(o.name,who===0&&talk)}</g>`;
+ const bub=talk&&!o.solo&&!o.bgOnly?`<g class="vbub" transform="translate(${who===0?470:250},${who===0?120:130})"><path d="M0 0h120a20 20 0 0 1 20 20v30a20 20 0 0 1-20 20H${who===0?90:40}l${who===0?20:-20} 22-6-22H0a20 20 0 0 1-20-20V20A20 20 0 0 1 0 0z" fill="#fff"/><circle cx="40" cy="35" r="6" fill="#999" class="d1"/><circle cx="60" cy="35" r="6" fill="#999" class="d2"/><circle cx="80" cy="35" r="6" fill="#999" class="d3"/></g>`:'';
  const L=(z,svg,cls)=>`<div class="pl ${cls||''}" style="transform:translateZ(${z}px) scale(${(1-z/900).toFixed(3)})"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">${svg}</svg></div>`;
  const flowers=(x,y,s,c)=>`<g transform="translate(${x},${y}) scale(${s})">${[0,72,144,216,288].map(a=>`<ellipse cx="${14*Math.cos(a*Math.PI/180)}" cy="${14*Math.sin(a*Math.PI/180)}" rx="12" ry="9" transform="rotate(${a} ${14*Math.cos(a*Math.PI/180)} ${14*Math.sin(a*Math.PI/180)})" fill="${c}"/>`).join('')}<circle r="6" fill="#ffd36e"/></g>`;
  const hole='M70 40C200 10 300 50 400 30S620 10 735 45C770 140 750 220 770 300S760 410 720 420C600 445 480 410 400 430S170 445 80 420C40 330 60 250 40 170S40 70 70 40Z';
