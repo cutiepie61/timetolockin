@@ -187,6 +187,7 @@ body.th-dark{--sea:#1d3550;--land:#3a3550;--land2:#4a4060;--landE:#5d5478}
 @media(max-width:560px){.ntr{grid-template-columns:1fr auto}.ntr .ntm{grid-column:1/-1;grid-row:2}}
 .m3n{position:absolute;left:0;top:0;pointer-events:none;font-size:13px;font-weight:800;color:#5a4a6e;background:rgba(255,255,255,.7);padding:3px 10px;border-radius:999px;white-space:nowrap}.m3n.sea{background:none;color:#3f7fa6;font-style:italic;font-weight:700;letter-spacing:.5px}
 .m3l.hov{box-shadow:0 0 0 2px #fff,0 8px 20px rgba(90,60,120,.3)}
+.natbox{display:grid;gap:8px;padding:12px 14px;border-radius:18px;border:2px solid var(--line);background:var(--bg);margin:4px 0 8px}
 .m3host{position:relative;isolation:isolate;z-index:0;border-radius:26px;overflow:hidden;aspect-ratio:16/11;max-height:76vh;min-height:380px;background:radial-gradient(circle at 47% 15%,#fffbea 0 5%,rgba(255,249,232,.8) 8%,rgba(255,249,232,0) 24%),linear-gradient(#c6dcf0,#e2dbf1 52%,#f2dbe7);box-shadow:0 14px 34px rgba(90,70,130,.18);touch-action:pan-y}
 @media(max-width:620px){.m3host{aspect-ratio:4/5}}
 .m3,.m3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.m3 canvas{cursor:grab}
@@ -1198,7 +1199,7 @@ const T={
 vi:{app:'Hộ Chiếu Ngôn Ngữ',focus:'Tập trung',brk:'Giải lao',
 navHome:'Hành trình',navLearn:'Bài học',navPron:'Luyện phát âm',navCult:'Văn hoá & ngữ pháp',navWords:'Sổ tay',
 s1t:'Chào bạn, mình chuẩn bị hộ chiếu nhé',s1d:'Vài bước ngắn, mỗi bước chỉ vài lựa chọn. Bạn sửa lại được bất cứ lúc nào.',name:'Tên của bạn trong chuyến đi',namePh:'Ví dụ: Minh Anh',native:'Ngôn ngữ mẹ đẻ (dùng để giải thích nghĩa)',
-s2t:'Bạn muốn học tiếng nào?',s2d:'Chọn một hoặc nhiều. Chọn nhiều thì mỗi từ hiện song song các ngôn ngữ, kèm giải thích bằng tiếng mẹ đẻ.',lvlQ:'Bạn đang biết đến đâu?',pickOne:'Chọn ít nhất một ngôn ngữ ở trên.',lv0:'Mới bắt đầu',lv1:'Biết chút ít',lv2:'Nói được cơ bản',isNative:'tiếng mẹ đẻ của bạn',
+s2t:'Bạn muốn học tiếng nào?',s2d:'Chọn một hoặc nhiều. Chọn nhiều thì mỗi từ hiện song song các ngôn ngữ, kèm giải thích bằng tiếng mẹ đẻ.',lvlQ:'Bạn đang biết đến đâu?',pickOne:'Chọn ít nhất một ngôn ngữ ở trên.',lv0:'Mới bắt đầu',lv1:'Biết chút ít',lv2:'Nói được cơ bản',isNative:'tiếng mẹ đẻ của bạn',natQ:'Tiếng mẹ đẻ của bạn',natD:'App không xếp ngôn ngữ này vào danh sách học.',natLearn:'đang học',natOnly:'Bạn đang chỉ học {0}, nên chưa thể chọn nó làm tiếng mẹ đẻ. Thêm một ngôn ngữ khác ở bên dưới trước rồi chọn lại nhé.',natMoved:'Đã bỏ {0} khỏi danh sách học vì đó là tiếng mẹ đẻ của bạn.',natSaved:'Đã lưu tiếng mẹ đẻ: {0}.',meanQ:'Giải thích nghĩa bằng',meanD:'Nghĩa của từ, bản dịch câu và giải thích ngữ pháp có sẵn bằng tiếng Việt và tiếng Anh.',meanSaved:'Từ giờ nghĩa và giải thích hiện bằng {0}.',
 s3t:'Học để làm gì?',s3d:'Ứng dụng chọn bài và tốc độ theo mục tiêu này.',talk:'Giao tiếp',talkD:'Làm quen, mua sắm, gọi món, gặp bạn, hẹn hò',exam:'Luyện thi',examD:'thêm bộ từ thi, trò chơi nhanh hơn',
 s4t:'Bạn muốn học nội dung nào?',s4d:'Chọn các chủ đề bạn cần trước. Mỗi bài học lấy 5 từ mới từ những chủ đề này.',words:'từ',grpBase:'Giao tiếp hằng ngày',grpAdv:'Từ vựng tiếng Anh nâng cao (B1–C2)',cefrQ:'Cấp độ tiếng Anh muốn học',
 s5t:'Mỗi ngày bao lâu, trong bao nhiêu ngày?',s5d:'Với não hay xao nhãng, nhiều khối ngắn tốt hơn một khối dài.',perDay:'Thời gian mỗi ngày',min:'phút',hour:'tiếng',goalDays:'Mục tiêu sau bao nhiêu ngày',days:'ngày',block:'Mỗi khối tập trung, rồi nghỉ',blockL:'{0} phút học',restL:'nghỉ {0} phút',
@@ -1296,7 +1297,7 @@ trip:{travel:'Chuyến đi {0}',friends:'Gặp bạn ở {0}',love:'Hẹn hò �
 en:{app:'Language Passport',focus:'Focus',brk:'Break',
 navHome:'Journey',navLearn:'Lesson',navPron:'Pronunciation',navCult:'Culture & grammar',navWords:'Notebook',
 s1t:'Hi! Let\'s get your passport ready',s1d:'A few short steps with just a few choices each. You can change them any time.',name:'Your name on this trip',namePh:'e.g. Alex',native:'Native language (used to explain meanings)',
-s2t:'Which languages do you want to learn?',s2d:'Pick one or several. With several, every word shows side by side in each language, explained in your native language.',lvlQ:'How much do you know already?',pickOne:'Pick at least one language above.',lv0:'Total beginner',lv1:'A little',lv2:'Basic conversation',isNative:'your native language',
+s2t:'Which languages do you want to learn?',s2d:'Pick one or several. With several, every word shows side by side in each language, explained in your native language.',lvlQ:'How much do you know already?',pickOne:'Pick at least one language above.',lv0:'Total beginner',lv1:'A little',lv2:'Basic conversation',isNative:'your native language',natQ:'Your native language',natD:'The app keeps this language out of your study list.',natLearn:'studying',natOnly:'You are only studying {0}, so it can\'t be your native language yet. Add another language below first, then choose again.',natMoved:'{0} was removed from your study list because it is your native language.',natSaved:'Native language saved: {0}.',meanQ:'Explain meanings in',meanD:'Word meanings, sentence translations and grammar notes are available in Vietnamese and English.',meanSaved:'Meanings and explanations now show in {0}.',
 s3t:'What are you learning for?',s3d:'Lessons and game speed follow this goal.',talk:'Conversation',talkD:'Meeting people, shopping, ordering, friends, dates',exam:'Exam prep',examD:'adds an exam word set and faster games',
 s4t:'What do you want to learn?',s4d:'Pick the topics you need first. Each lesson takes 5 new words from these topics.',words:'words',grpBase:'Everyday conversation',grpAdv:'Advanced English vocabulary (B1–C2)',cefrQ:'English levels to study',
 s5t:'How long each day, and for how many days?',s5d:'For a wandering mind, several short blocks beat one long one.',perDay:'Time per day',min:'min',hour:'h',goalDays:'Goal reached in',days:'days',block:'Each focus block, then a break',blockL:'{0} min study',restL:'{0} min break',
@@ -1538,7 +1539,8 @@ S.voice=Object.assign({engine:'auto',gender:'f',rate:1,pick:{},claude:''},S.voic
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean=s=>String(s).replace(/\|/g,'');
 const P=()=>S.profile;
-const nat=()=>(P()&&P().native)||ui();
+const NATN={vi:'Tiếng Việt',en:'English',zh:'中文',ko:'한국어',ja:'日本語',es:'Español',fr:'Français'};
+const nat=()=>{const p=P();if(!p)return ui();if(p.meanL==='vi'||p.meanL==='en')return p.meanL;return p.native==='en'||p.native==='vi'?p.native:ui()};
 const mean=p=>nat()==='en'?p.en:p.vi;
 const lvl=l=>(P()&&P().level&&P().level[l])||0;
 const showRom=l=>l&&S.romL&&S.romL[l]!=null?!!S.romL[l]:(S.rom==null?true:!!S.rom);
@@ -1643,6 +1645,7 @@ const isDark=()=>getComputedStyle(document.body).getPropertyValue('--mode').trim
 const ACC={coral:{l:['#e8483a','#fff','#3b2560'],d:['#ff6f5e','#1d1626','#2c2040']},pink:{l:['#d6336c','#fff','#6b1d45'],d:['#ff7eb6','#2a0b1a','#3a1428']},yellow:{l:['#a16207','#fff','#5a3d06'],d:['#ffc93c','#1d1626','#33240a']},blue:{l:['#2563eb','#fff','#1e3a8a'],d:['#7aa7ff','#0b1530','#16264d']},green:{l:['#15803d','#fff','#14532d'],d:['#4ade80','#0b1a10','#11291b']},purple:{l:['#7c3aed','#fff','#4c1d95'],d:['#b794ff','#1a1030','#2a1850']},orange:{l:['#c2410c','#fff','#5a2208'],d:['#ff9a5c','#1d1206','#33200f']},red:{l:['#dc2626','#fff','#5c1010'],d:['#ff7a7a','#2a0a0a','#3a1414']},teal:{l:['#0f766e','#fff','#134e4a'],d:['#2dd4bf','#062421','#11302c']},indigo:{l:['#4f46e5','#fff','#312e81'],d:['#a5b4fc','#14123a','#1f1d4a']},brown:{l:['#8b5a2b','#fff','#4a2f17'],d:['#d4a373','#1f140a','#2e2115']}};
 const BGS={plain:{l:['#ffffff','#f7f3fb','#e5ddee'],d:['#16111d','#211a2b','#3a2f4a']},warm:{l:['#fffaf3','#fbf1e4','#ecdcc8'],d:['#1b1612','#262019','#3d3226']},rose:{l:['#fff6f8','#fdeaf0','#f3d3de'],d:['#1d1218','#2a1a22','#45293a']},sky:{l:['#f5f9ff','#e9f1fd','#d3e2f7'],d:['#0f1520','#18202e','#2a3850']},mint:{l:['#f4fbf7','#e6f5ec','#cfe8d9'],d:['#0f1813','#18241d','#284034']},gray:{l:['#f6f6f7','#ececee','#d9d9de'],d:['#141416','#1f1f23','#34343a']}};
 function applyTheme(){
+ applyFont();
  document.body.classList.toggle('th-dark',S.theme==='dark');document.body.classList.toggle('th-light',S.theme==='light');
  const a=(ACC[S.acc]||ACC.coral)[isDark()?'d':'l'],bs=document.body.style;bs.setProperty('--coral',a[0]);bs.setProperty('--onacc',a[1]);bs.setProperty('--plumbg',a[2]);const g=(BGS[S.bg]||BGS.plain)[isDark()?'d':'l'];bs.setProperty('--bg',g[0]);bs.setProperty('--card',g[1]);bs.setProperty('--line',g[2]);
  const mb=document.getElementById('muteBtn');if(mb){mb.innerHTML=IC.head;mb.classList.toggle('on',S.mute.listen||S.mute.speak)}
@@ -1726,8 +1729,9 @@ function renderUIPick(){
 /* ================= setup ================= */
 function openSetup(){
  stopGame();lesson=null;
- draft=JSON.parse(JSON.stringify(P()||{name:'',native:ui(),langs:[ui()==='en'?'vi':'ko'],level:{},goal:'talk',topics:['greet','intro','job','order','drink','dish','market','hang','dir'],cefr:['B1','B2','C1','C2'],mins:30,days:60,focus:10,reward:'travel',why:'',buddy:'fox',start:td()}));
+ draft=JSON.parse(JSON.stringify(P()||{name:'',native:ui(),meanL:ui(),langs:[ui()==='en'?'vi':'ko'],level:{},goal:'talk',topics:['greet','intro','job','order','drink','dish','market','hang','dir'],cefr:['B1','B2','C1','C2'],mins:30,days:60,focus:10,reward:'travel',why:'',buddy:'fox',start:td()}));
  if(!draft.topics)draft.topics=TOP.filter(x=>!x.adv&&x.id!=='exam').map(x=>x.id);
+ if(!draft.meanL)draft.meanL=draft.native==='en'||draft.native==='vi'?draft.native:ui();
  if(!draft.cefr)draft.cefr=['B1','B2','C1','C2'];
  draft.langs.forEach(l=>{if(!(l in draft.level))draft.level[l]=0});
  setupStep=0;view='setup';renderTabs();mateShow(false);renderSetup();
@@ -1740,7 +1744,8 @@ function renderSetup(){
  const d=draft,st=setupStep,N=6;let h='';
  if(st===0)h=`<h1>${t('s1t')}</h1><p class="mut">${t('s1d')}</p>
   <div class="q">${t('name')}</div><input class="fld" id="nm" maxlength="30" placeholder="${esc(t('namePh'))}" value="${esc(d.name)}">
-  <div class="q">${t('native')}</div><div class="grid2">${chips('native',[['vi','Tiếng Việt'],['en','English']])}</div>`;
+  <div class="q">${t('natQ')}</div><div class="grid2">${chips('native',Object.keys(NATN).map(k=>[k,NATN[k],k===ui()?'':ln(k)]))}</div>
+  <div class="q">${t('meanQ')}</div><p class="mut small" style="margin-top:-4px">${t('meanD')}</p><div class="grid2">${chips('meanL',[['vi','Tiếng Việt'],['en','English']])}</div>`;
  if(st===1)h=`<h1>${t('s2t')}</h1><p class="mut">${t('s2d')}</p>
   <div class="grid2" style="margin-top:14px">${chips('langs',Object.keys(LANG).map(k=>[k,ln(k),d.native===k?t('isNative'):city(k),d.native===k]),true)}</div>
   <div class="q">${t('lvlQ')}</div>${d.langs.map(l=>`<div class="lvl"><b>${ln(l)}</b>${[[0,t('lv0')],[1,t('lv1')],[2,t('lv2')],[3,t('lv3')]].map(([v,x])=>`<button class="chip" data-lv="${l}" data-v="${v}" aria-pressed="${(d.level[l]||0)===v}">${x}</button>`).join('')}</div>`).join('')||`<p class="mut">${t('pickOne')}</p>`}`;
@@ -1762,7 +1767,7 @@ function renderSetup(){
   <div class="nav"><button class="btn soft" id="back">${st===0?(P()?t('cancel'):t('back')):t('back')}</button><button class="btn pri" id="next" ${dis?'disabled':''}>${st===N-1?t('board'):t('next')}</button></div></div>`;
  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;let v=b.dataset.v;if(['mins','days','focus'].includes(k))v=+v;
   if(b.dataset.m==='1'){const a=d[k];const i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v);if(k==='langs'&&!(v in d.level))d.level[v]=0}else d[k]=v;
-  if(k==='native')d.langs=d.langs.filter(x=>x!==v);
+  if(k==='native'){d.langs=d.langs.filter(x=>x!==v);if(v==='vi'||v==='en')d.meanL=v;else if(!d.meanL)d.meanL=ui()}
   if(k==='buddy'&&P()){P().buddy=v;save()}
   const y=scrollY;renderSetup();scrollTo(0,y)});
  app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{d.level[b.dataset.lv]=+b.dataset.v;const y=scrollY;renderSetup();scrollTo(0,y)});
@@ -2303,7 +2308,11 @@ function renderSettings(){
  app.innerHTML=`<div class="wrap play enter" style="max-width:900px"><div class="ph"><h2>${t('setH')}</h2></div><p class="mut" style="margin-top:-8px">${t('setD')}</p>
  <div class="row" style="margin-bottom:12px">${[['s-lang','sLang'],['s-skill','sSkill'],['s-break','sBreak'],['s-look','sLook'],['s-voice','sVoice'],['s-off','sOff']].map(([id,k])=>`<button class="chip" data-jump="${id}">${t(k)}</button>`).join('')}</div>
  <div style="display:grid;gap:14px;padding-bottom:40px">
- <section class="setsec" id="s-lang"><h3>${t('sLang')}</h3><p class="mut small" style="margin:0">${t('sLangD')}</p>${langCards}
+ <section class="setsec" id="s-lang"><h3>${t('sLang')}</h3>
+  <div class="natbox"><div class="small mut"><b>${t('natQ')}</b> · ${t('natD')}</div><div class="row">${Object.keys(NATN).map(k=>ch('data-snat',k,p.native===k,NATN[k],p.langs.includes(k)?t('natLearn'):(k===ui()?'':ln(k)))).join('')}</div>
+  ${renderSettings.natWarn?`<p class="apfb no" style="margin:0">${t('natOnly',ln(renderSettings.natWarn))}</p>`:''}
+  <div class="small mut"><b>${t('meanQ')}</b> · ${t('meanD')}</div><div class="row">${ch('data-smean','vi',nat()==='vi','Tiếng Việt')}${ch('data-smean','en',nat()==='en','English')}</div></div>
+  <p class="mut small" style="margin:0">${t('sLangD')}</p>${langCards}
   ${others.length?`<div class="small mut">${t('addLang')}</div><div class="row">${others.map(l=>ch('data-add',l,false,'+ '+ln(l),city(l))).join('')}</div>`:''}</section>
  <section class="setsec" id="s-skill"><h3>${t('sSkill')}</h3><div class="row">${[['listen','skL'],['speak','skS'],['read','skR'],['write','skW']].map(([k,lab])=>ch('data-ssk',k,p.skills.includes(k),t(lab))).join('')}</div>
   <div class="small mut">${t('muteH')}</div><div style="display:grid;gap:8px">${['listen','speak'].map(k=>`<button class="tg" data-mu2="${k}" aria-pressed="${S.mute[k]}"><i></i><span><b>${k==='listen'?t('muteL'):t('muteS')}</b><small>${k==='listen'?t('muteLD'):t('muteSD')}</small></span></button>`).join('')}</div></section>
@@ -2313,8 +2322,7 @@ function renderSettings(){
   <div class="small mut">${t('bgQ')}</div><div class="row">${Object.keys(BGS).map(k=>`<button class="sw" data-sbg="${k}" aria-pressed="${(S.bg||'plain')===k}" style="background:${BGS[k][isDark()?'d':'l'][0]};box-shadow:0 0 0 2px ${BGS[k][isDark()?'d':'l'][2]}${(S.bg||'plain')===k?',0 0 0 5px var(--ink)':''}" title="${esc(T[u].bgN[k])}" aria-label="${esc(T[u].bgN[k])}"></button>`).join('')}</div>
   <div class="small mut">${t('themeQ')}</div><div class="row">${[['light',t('light')],['dark',t('dark')],['',t('auto')]].map(([v,x])=>ch('data-sth',v,S.theme===v,x)).join('')}</div>
   <div class="small mut">${t('fntQ')}</div><div class="row">${ch('data-sfn','classic',(S.font||'classic')==='classic',t('fntC'),t('fntCD'))}${ch('data-sfn','easy',S.font==='easy',t('fntE'),t('fntED'))}</div>
-  <div class="small mut">${t('uiQ')}</div><div class="row">${ch('data-sui','vi',u==='vi','Tiếng Việt')}${ch('data-sui','en',u==='en','English')}</div>
-  <div class="small mut">${t('native')}</div><div class="row">${ch('data-snat','vi',p.native==='vi','Tiếng Việt',p.langs.includes('vi')?'—':'')}${ch('data-snat','en',p.native==='en','English',p.langs.includes('en')?'—':'')}</div></section>
+  <div class="small mut">${t('uiQ')}</div><div class="row">${ch('data-sui','vi',u==='vi','Tiếng Việt')}${ch('data-sui','en',u==='en','English')}</div></section>
  <section class="setsec" id="s-voice"><h3>${t('sVoice')}</h3>
   <div class="small mut">${t('vGender')}</div><div class="row">${ch('data-vg','f',S.voice.gender==='f',t('vF'))}${ch('data-vg','m',S.voice.gender==='m',t('vM'))}</div>
   <div class="small mut">${t('vEngine')}</div><div class="row">${ch('data-ve','auto',S.voice.engine==='auto',t('vAuto'),t('vAutoD'))}${ch('data-ve','native',S.voice.engine==='native',t('vNative'),t('vNativeD'))}${TTS?ch('data-ve','claude',S.voice.engine==='claude',t('vClaude'),t('vClaudeD')):''}</div>
@@ -2349,7 +2357,10 @@ function renderSettings(){
  app.querySelectorAll('[data-sth]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.sth;applyTheme();re()});
  app.querySelectorAll('[data-sfn]').forEach(b=>b.onclick=()=>{S.font=b.dataset.sfn;save();applyFont();re()});
  app.querySelectorAll('[data-sui]').forEach(b=>b.onclick=()=>{S.ui=b.dataset.sui;applyUI();re()});
- app.querySelectorAll('[data-snat]').forEach(b=>b.onclick=()=>{const v=b.dataset.snat;if(p.langs.includes(v)){if(p.langs.length<2)return;p.langs=p.langs.filter(x=>x!==v);if(!p.langs.includes(S.view))S.view='all'}p.native=v;re()});
+ app.querySelectorAll('[data-snat]').forEach(b=>b.onclick=()=>{const v=b.dataset.snat;renderSettings.natWarn=null;if(v===p.native)return;let moved=false;
+  if(p.langs.includes(v)){if(p.langs.length<2){renderSettings.natWarn=v;re();return}p.langs=p.langs.filter(x=>x!==v);moved=true;if(!p.langs.includes(S.view))S.view='all'}
+  p.native=v;if(v==='vi'||v==='en')p.meanL=v;else if(!p.meanL)p.meanL=ui();re();toast(moved?t('natMoved',ln(v)):t('natSaved',NATN[v]))});
+ app.querySelectorAll('[data-smean]').forEach(b=>b.onclick=()=>{p.meanL=b.dataset.smean;re();toast(t('meanSaved',b.dataset.smean==='en'?'English':'Tiếng Việt'))});
  app.querySelectorAll('[data-vg]').forEach(b=>b.onclick=()=>{S.voice.gender=b.dataset.vg;S.voice.pick={};re()});
  app.querySelectorAll('[data-ve]').forEach(b=>b.onclick=()=>{S.voice.engine=b.dataset.ve;re()});
  app.querySelectorAll('[data-vc]').forEach(b=>b.onclick=()=>{S.voice.claude=b.dataset.vc;re();say(sample(P().langs[0]),P().langs[0])});
@@ -2687,7 +2698,7 @@ function introLines(l,me,friend){
 function renderMe(){
  view='me';renderTabs();mateShow(true);
  const p=P(),u=ui(),uk=u==='en'?2:1;
- if(!p.me)p.me={name:p.name&&p.name!=='Bạn'&&p.name!=='Traveller'?p.name:'',age:25,country:p.native==='en'?'uk':'vn',job:'student',hobby:'cook',fName:'Lan',fAge:25,fG:'f',fJob:'teacher',years:10,mode:'self'};
+ if(!p.me)p.me={name:p.name&&p.name!=='Bạn'&&p.name!=='Traveller'?p.name:'',age:25,country:({en:'uk',zh:'cn',ko:'kr',ja:'jp'})[p.native]||'vn',job:'student',hobby:'cook',fName:'Lan',fAge:25,fG:'f',fJob:'teacher',years:10,mode:'self'};
  const me=p.me,fr=me.mode==='friend',y=scrollY;
  const chipsOf=(arr,key,col)=>`<div class="row">${arr.map(a=>`<button class="chip" data-mek="${key}" data-mev="${a[0]}" aria-pressed="${me[key]===a[0]}" style="min-height:38px;padding:5px 12px;font-size:14px">${esc(a[col])}</button>`).join('')}</div>`;
  const L=p.langs.filter(l=>LANG[l]),mean=introLines(nat(),me,fr),list=[];
