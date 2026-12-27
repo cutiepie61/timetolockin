@@ -4408,7 +4408,7 @@ function vsMake(e){const RM=matchMedia('(prefers-reduced-motion: reduce)').match
    if(L0.tag==='bye'){C.forEach(c=>{setExp(c,'happy');setAct(c,'wave')});setTimeout(()=>{const s=C[1];s.tx=-120},900);fin={t:t+2.6,res}}
    else{C.forEach(c=>{setExp(c,'excited');setAct(c,c.w?'jump':'clap')});cam.tz=1;cam.tx=400;fin={t:t+2.2,res}}})},
   dispose(){cancelAnimationFrame(raf);root.remove()}}}
-function vMediaUrl(e){return typeof e.mediaSrc==='string'&&/^https?:\\/\\//i.test(e.mediaSrc)?e.mediaSrc:''}
+function vMediaUrl(e){return typeof e.mediaSrc==='string'&&(e.mediaSrc.startsWith('https://')||e.mediaSrc.startsWith('http://'))?e.mediaSrc:''}
 function vMediaCaption(e,l,i){const x=e.lines[i];if(!x)return '';return `<div class="vsub" lang="${LANG[l]?.code||'zh-CN'}">${esc(lineText(x))}</div>${showRom(l)?`<div class="small" style="color:var(--coral);margin-top:4px">${esc(linePy(x))}</div>`:''}${vd.tr?`<div class="vtr">${esc(ui()==='en'?x[3]:x[2])}</div>`:''}`}
 function vsMount(e){
  const h=document.getElementById('vsHost');if(!h)return;
