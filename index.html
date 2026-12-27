@@ -695,8 +695,10 @@ body.arfull{overflow:hidden}body.arfull .ov{z-index:50}body.arfull #fx{z-index:5
 .rstage{flex:1;min-height:0;position:relative}.rstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .rmsg{position:absolute;left:50%;top:12px;transform:translate(-50%,-6px);background:#2a1630;color:#fff;border-radius:999px;padding:7px 16px;font-weight:700;white-space:nowrap;opacity:0;transition:.2s;pointer-events:none}.rmsg.on{opacity:1;transform:translate(-50%,0)}
 .rpad{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;padding:10px 14px 14px;width:100%;max-width:520px;margin:0 auto}.rpad button{font:inherit;font-weight:700;font-size:22px;color:inherit;height:58px;border-radius:18px;border:2px solid var(--line);background:var(--card);touch-action:none}.rpad button:active{background:var(--coral);color:#fff}
-.rlist{display:grid;gap:6px;width:100%}.rlist button{font:inherit;color:inherit;display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 12px;text-align:left}.rlist span{flex:1;opacity:.75}.rlist svg{width:18px;height:18px}
+.runlist{display:grid;gap:6px;width:100%}.runlist button{font:inherit;color:inherit;display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 12px;text-align:left}.runlist span{flex:1;opacity:.75}.runlist svg{width:18px;height:18px}
 .arch{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 8px}.arlb{display:block;font-size:13px;opacity:.7;margin-top:6px}.arwho{display:flex;gap:6px;justify-content:center;margin:4px 0 8px}.arwho button{width:56px;height:56px;padding:3px;border-radius:16px;border:2px solid var(--line);background:color-mix(in srgb,var(--coral) 12%,var(--bg));cursor:pointer}.arwho button[aria-pressed=true]{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral)}.arwho svg{width:100%;height:100%}.dend.both .dcard{transform:none}.arch .chip{min-height:40px;padding:6px 12px;font-size:14px}.ovb .arstick{position:sticky;bottom:-24px;background:var(--bg);padding:10px 0 12px;margin-bottom:-12px;z-index:2}.arhero{width:80px;height:80px;margin:0 auto}.arhero svg{width:100%;height:100%}
+/* writing pads: one centred column on a phone */
+@media(max-width:700px){.hwrap,.padw{display:flex;flex-direction:column;align-items:center}.hwrap>.hwr,.padw>.padside{width:100%}.hwrap .row,.padw .row{justify-content:center}.hwr .fld,.padside .fld{margin-inline:auto}.padside{display:flex;flex-direction:column;align-items:center;gap:8px}.padw canvas{margin-inline:auto}.sstrip{justify-content:center}}
 /* computer layout */
 .duel.two.desk{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr)}
 .duel.two.desk .dmid{grid-area:1/1/2/3;border-top:0}
@@ -2944,7 +2946,7 @@ function showReward(){
 function lineHTML(p,l,idx,full){
  const tx=clean(p.t[l]),r=rom(p,l),sy=sylUnits(tx,l).length>1&&(l==='zh'||l==='ko'||l==='vi');
  return `<div class="ln" data-ln="${idx}"><div class="top2"><div class="t"><div class="lg">${ln(l)}${p.adv?` <span class="lvb">${p.lv}</span>`:''}${r&&romName(l)?` <button class="romq" data-romt="${l}" aria-pressed="${showRom(l)}">${romName(l)} ${showRom(l)?'✓':'✕'}</button>`:''}</div><div class="tx" lang="${LANG[l].code}">${esc(tx)}</div>${showRom(l)&&r&&(!full||l==='ko')?`<div class="rm">${esc(r)}</div>`:''}</div>
- <div class="bt"><button data-say="${idx}" aria-label="${t('replay')}">${IC.spk}</button><button data-slow="${idx}">${IC.slow}${t('slow')}</button>${sy?`<button data-syl="${idx}">${t('syll')}</button>`:''}${full&&canSpeak()?`<button class="mic" data-mic="${idx}">${IC.mic}${t('speak')}</button>`:''}</div></div>
+ <div class="bt"><button data-say="${idx}" aria-label="${t('replay')}">${IC.spk}</button><button data-slow="${idx}">${IC.slow}${t('slow')}</button>${sy?`<button data-syl="${idx}">${t('syll')}</button>`:''}${canWrite(l,tx)?`<button data-wrt="${l}" data-w="${esc(tx)}">✍️ ${writeLabel(l)}</button>`:''}${full&&canSpeak()?`<button class="mic" data-mic="${idx}">${IC.mic}${t('speak')}</button>`:''}</div></div>
  ${full&&showRom(l)?breakdown(tx,r,l,idx):''}${full?`<div class="res" id="res${idx}"></div>`:''}</div>`;
 }
 function bindLines(list){
@@ -3321,7 +3323,7 @@ function startRun(){
  function finishRun(win){
   over=true;S.quest=S.quest||{};S.quest.game=1;save();if(win){sfx('win');confetti(120)}
   const d=document.createElement('div');d.className='dend';
-  d.innerHTML=`<div class="dcard"><div class="fighter">${buddySVG(P().buddy)}</div><h2>${win?AT('Về đích!','You made it!'):AT('Hết tim rồi','Out of hearts')}</h2><p class="mut">${AT('Ghép được ','Words built: ')}${g.ok}/${words.length}${g.xp?' · +'+g.xp+' XP':''} · ${AT('Gợi ý đang có: ','Hints: ')}${S.hints||0}</p><div class="rlist">${words.slice(0,win?words.length:wi+1).map((w,i)=>`<button data-say="${i}"><b lang="${LANG[l].code}">${esc(clean(w.p.t[l]))}</b><span>${esc(mean(w.p))}</span>${IC.spk}</button>`).join('')}</div><button class="btn pri" data-again>${AT('Chạy lại','Run again')}</button><button class="btn soft" data-home>${t('home')}</button></div>`;
+  d.innerHTML=`<div class="dcard"><div class="fighter">${buddySVG(P().buddy)}</div><h2>${win?AT('Về đích!','You made it!'):AT('Hết tim rồi','Out of hearts')}</h2><p class="mut">${AT('Ghép được ','Words built: ')}${g.ok}/${words.length}${g.xp?' · +'+g.xp+' XP':''} · ${AT('Gợi ý đang có: ','Hints: ')}${S.hints||0}</p><div class="runlist">${words.slice(0,win?words.length:wi+1).map((w,i)=>`<button data-say="${i}"><b lang="${LANG[l].code}">${esc(clean(w.p.t[l]))}</b><span>${esc(mean(w.p))}</span>${IC.spk}</button>`).join('')}</div><button class="btn pri" data-again>${AT('Chạy lại','Run again')}</button><button class="btn soft" data-home>${t('home')}</button></div>`;
   root.append(d);
   d.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(clean(words[+b.dataset.say].p.t[l]),l));
   d.querySelector('[data-again]').onclick=()=>{close();startRun()};d.querySelector('[data-home]').onclick=()=>{close();goHome()};
@@ -4391,7 +4393,7 @@ function drawLv(){
  let body='';
  if(!quiz){
   body=`<div class="card"><div class="tag">${esc(LEVELS[l].lv[i].n)} · ${t('lvNew')} ${romBtn(l)}</div><div style="font-size:clamp(34px,8vw,56px);font-weight:700" lang="${LANG[l].code}">${esc(w[0])}</div>${w[1]&&showRom(l)?`<div style="color:var(--coral);font-weight:600;font-size:20px">${esc(w[1])}</div>`:''}
-   <div class="row" style="justify-content:center"><button class="btn soft" id="lvS">${IC.spk} ${t('lvHear')}</button><button class="btn soft" id="lvSl">${IC.slow} ${t('lvSlow')}</button>${l==='zh'&&hasHan(w[0])?`<button class="btn soft" id="lvW">✍️ ${t('hwH')}</button>`:''}</div>
+   <div class="row" style="justify-content:center"><button class="btn soft" id="lvS">${IC.spk} ${t('lvHear')}</button><button class="btn soft" id="lvSl">${IC.slow} ${t('lvSlow')}</button>${canWrite(l,w[0])?`<button class="btn soft" data-wrt="${l}" data-w="${esc(w[0])}">✍️ ${writeLabel(l)}</button>`:''}</div>
    ${lv.show?`<div class="mean" style="font-size:22px">${esc(M(w))}</div><label class="small mut" for="lvTip">${t('mnTip')}</label><input class="fld" id="lvTip" placeholder="${esc(t('lvTipPh'))}" value="${esc(lv.tip&&lv.tip[j]||'')}">`:`<p class="mut">${t('lvGuess')}</p>`}</div>
    <div class="acts1">${lv.show?`<button class="btn pri" id="lvNx">${lv.k+1<n?t('next'):t('lvToQuiz')}</button>`:`<button class="btn pri" id="lvShow">${t('lvShowM')}</button>`}</div>`;
  }else{
@@ -4406,7 +4408,7 @@ function drawLv(){
  const g=id=>document.getElementById(id);
  if(!quiz){
   if(!lv.said){lv.said=1;say(w[0],l)}
-  g('lvS').onclick=()=>say(w[0],l);if(g('lvW'))g('lvW').onclick=()=>hwShow(w[0]);g('lvSl').onclick=()=>say(w[0],l,.6);
+  g('lvS').onclick=()=>say(w[0],l);g('lvSl').onclick=()=>say(w[0],l,.6);
   if(g('lvShow'))g('lvShow').onclick=()=>{lv.show=1;drawLv()};
   if(g('lvTip'))g('lvTip').oninput=e=>{(lv.tip=lv.tip||{})[j]=e.target.value};
   if(g('lvNx'))g('lvNx').onclick=()=>{checkBreakpoint();lv.show=0;lv.said=0;if(lv.k+1<n){lv.k++}else{lv.stage='quiz';lv.k=0;
@@ -4657,10 +4659,13 @@ function loadHW(){
  return HWP;
 }
 function strokeData(ch){
- if(!STKP)STKP=fetch('strokes.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>STK=j);
+ if(!STKP)STKP=window.__STK?Promise.resolve(STK=window.__STK):fetch('strokes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>STK=j).catch(()=>{STKP=null;return {}});
  return STKP.then(j=>j&&j[ch]?j[ch]:fetch('https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/'+encodeURIComponent(ch)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}));
 }
-const rcol=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c};
+/* Hanzi Writer only understands #hex and rgb(): paint the theme colour on a canvas and read it back */
+const rcol=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();
+ const k=rcol.x||(rcol.x=Object.assign(document.createElement('canvas'),{width:1,height:1}).getContext('2d',{willReadFrequently:true}));k.clearRect(0,0,1,1);k.fillStyle='#888';k.fillStyle=c;k.fillRect(0,0,1,1);
+ const d=k.getImageData(0,0,1,1).data;return `rgba(${d[0]},${d[1]},${d[2]},${(d[3]/255).toFixed(3)})`};
 
 /* stroke-order strip: each frame shows earlier strokes grey and the new one in colour */
 function strokeStrip(data,size){
@@ -4677,7 +4682,8 @@ function hwPad(box,chars){
   <div id="hwMsg" class="note" style="margin:0">${t('hwIntro')}</div><div id="hwStrip"></div></div></div>`;
  const g=id=>box.querySelector('#'+id),msg=h=>{g('hwMsg').innerHTML=h};
  const make=()=>{const my=++tok;const ch=chars[ci];g('hwCh').textContent=ch;g('hwT').innerHTML='';g('hwStrip').innerHTML='';miss=0;ok=0;mode='look';
-  loadHW().then(HW=>{if(my!==tok)return;const sz=Math.min(260,box.clientWidth-40);
+  g('hwT').innerHTML=`<span class="small mut">${ui()==='en'?'Loading…':'Đang tải chữ mẫu…'}</span>`;
+  loadHW().then(HW=>{if(my!==tok)return;g('hwT').innerHTML='';const sz=Math.max(200,Math.min(260,box.clientWidth-40));
    w=HW.create(g('hwT'),ch,{width:sz,height:sz,padding:12,showOutline:outline,strokeColor:rcol('--ink'),outlineColor:rcol('--line'),radicalColor:rcol('--coral'),highlightColor:rcol('--coral'),drawingColor:rcol('--ink'),drawingWidth:22,strokeAnimationSpeed:.8,delayBetweenStrokes:450,showHintAfterMisses:2,charDataLoader:(c,onLoad,onErr)=>strokeData(c).then(d=>{if(my===tok){g('hwStrip').innerHTML=strokeStrip(d,54);onLoad(d)}}).catch(()=>{if(my===tok)msg(t('hwNoData',esc(c)));onErr()})});
   }).catch(()=>msg(t('hwNoLib')));
  };
@@ -4703,8 +4709,20 @@ function hwShow(word){
  loadHW().then(HW=>{ws=cs.map((c,i)=>{const d=document.createElement('div');box.appendChild(d);return HW.create(d,c,{width:120,height:120,padding:6,strokeColor:rcol('--ink'),outlineColor:rcol('--line'),radicalColor:rcol('--coral'),delayBetweenStrokes:350,strokeAnimationSpeed:.8,charDataLoader:(ch,onLoad,onErr)=>strokeData(ch).then(x=>{if(i===0)document.getElementById('hwOS').innerHTML=strokeStrip(x,44);onLoad(x)}).catch(onErr)})});
   const play=async()=>{for(const w of ws){await new Promise(r=>w.animateCharacter({onComplete:r}))}};play();document.getElementById('o3').onclick=play}).catch(()=>{box.innerHTML=`<p>${t('hwNoLib')}</p>`});
  document.getElementById('o1').onclick=closeOv;
- document.getElementById('o2').onclick=()=>{closeOv();renderScript.l='zh';renderScript.extra=cs;view='script';rerender();setTimeout(()=>{const p=document.getElementById('padBox');if(p)p.scrollIntoView({behavior:'smooth'})},200)};
+ document.getElementById('o2').onclick=()=>writePad(cs,'zh');
 }
+const canWrite=(l,s)=>l==='zh'?hasHan(s):l==='ja'?/[\u3040-\u30ff\u4e00-\u9fff]/.test(s):l==='ko'?/[\uac00-\ud7a3]/.test(s):false;
+const writeLabel=l=>l==='zh'?t('hwH'):AT('Tập viết','Write it');
+function writePad(chars,l){
+ openOv(`<h2>${writeLabel(l)}</h2><div id="wrPad"></div><div class="acts"><button class="btn soft" id="o1">${t('close')}</button></div>`);
+ const box=document.getElementById('wrPad');(l==='zh'?hwPad:(b,c)=>pad(b,l,c))(box,chars.slice());
+ document.getElementById('o1').onclick=closeOv;
+}
+function writeShow(word,l){
+ if(l==='zh')return hwShow(word);
+ const cs=[...new Set([...word].filter(c=>canWrite(l,c)))];if(cs.length)writePad(cs,l);
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wrt]');if(b){e.preventDefault();writeShow(b.dataset.w,b.dataset.wrt)}});
 
 /* ---- offline texting: situation chat with model answers ---- */
 const tcNorm=(s,l)=>{let x=deacc(s).replace(/[\s.,!?;:'"“”‘’…。，！？、・~\-()（）]/g,'');return x};
