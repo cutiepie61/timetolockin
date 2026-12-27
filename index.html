@@ -48,6 +48,27 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .pop{animation:pop .35s ease-out}
 .shake{animation:shake .3s ease-in-out}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Grammar Map v2 — applies only inside Dive into > Culture & grammar > Grammar */
+.gmap-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 14px;padding:13px 16px;border:1px solid #8acbd8;border-radius:18px;background:linear-gradient(110deg,#e8f8f5,#f5fbff);color:#28566a}
+.gmap-intro b{font-size:15px}.gmap-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700}.gmap-legend span{display:inline-flex;align-items:center;gap:5px}.gmap-legend i{width:10px;height:10px;border-radius:50%;display:inline-block;background:#2f9e6e}.gmap-legend .next i{background:#ffd75e;border:1px solid #c28b16}.gmap-legend .locked i{background:#aab7ae}
+.gmap{grid-template-columns:minmax(0,1fr);gap:38px;padding:54px 24px 66px;overflow:hidden;background:radial-gradient(ellipse at 15% 20%,#ffffff9c 0 2%,transparent 18%),radial-gradient(ellipse at 82% 70%,#ffffff80 0 2%,transparent 20%),linear-gradient(155deg,#8ed5e5 0%,#c5edf0 48%,#87c9df 100%)}
+.gmap:before{width:120px;height:28px;left:8%;top:18px;box-shadow:20px -9px 0 -3px #fff,42px 1px 0 -5px #fff,620px 24px 0 -2px #fff,642px 14px 0 -4px #fff}
+.gmap:after{width:140px;height:28px;right:6%;bottom:22px;box-shadow:-20px -10px 0 -3px #fff,-44px 1px 0 -5px #fff,-600px -30px 0 -2px #fff}
+.gisl{width:min(82%,720px);justify-self:start;min-height:230px;padding:50px 34px 58px;transform:rotate(-1deg);filter:drop-shadow(0 15px 12px #245c6a38)}
+.gisl:nth-of-type(even){justify-self:end;transform:rotate(1.2deg)}.gisl:nth-of-type(odd){transform:rotate(-1deg)}
+.gislbg{filter:drop-shadow(0 9px 0 #946d48)}
+.gpill{top:-15px;padding:8px 22px;background:#fffdf4;border-color:#d9c18e;box-shadow:0 5px 0 #9a80524d,0 10px 18px #0002}
+.gnodes{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:13px 12px}
+.gnode{background:#fffdf0eF;border:1px solid #d9e5d5;border-radius:16px;min-height:88px;padding:10px 7px;box-shadow:0 4px 0 #78977c55}
+.gnode.gnext{background:#fff3bf;border-color:#e5bd53;box-shadow:0 5px 0 #c89c37}
+.gnode.done{background:#e2f8e9;border-color:#78c99c}.gnode.locked{background:#edf1ef;border-color:#c6d0ca}
+.gnum{width:42px;height:42px}.gcompanions{right:18px;bottom:-8px}.gcompanions svg{width:58px;height:58px}.gcompanions svg+svg{width:50px}
+.gisprog{left:20%;right:24%;bottom:15px;height:8px;background:#e5e9d8}.gisprog i{background:linear-gradient(90deg,#239d75,#a5d96e)}
+.gmap .gisl.fin{width:min(54%,440px);justify-self:center;min-height:178px;transform:none;border-radius:30px}
+.gmap .gisl.fin .gislbg{opacity:.9}
+@media(max-width:760px){.gmap{gap:34px;padding:46px 10px 54px;border-radius:24px}.gisl,.gisl:nth-of-type(n){width:94%;justify-self:center;transform:none;padding:46px 13px 56px;min-height:205px}.gnodes{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 7px}.gnode{min-height:82px;padding:8px 4px}.gnt{font-size:12px}.gpill{font-size:15px;padding:7px 14px}.gcompanions{right:10px}.gmap .gisl.fin{width:72%}.gmap-intro{padding:11px 12px}}
+@media(prefers-reduced-motion:reduce){.gmap .gisl{transition:none}}
 </style>
 </head>
 <body>
@@ -5192,7 +5213,7 @@ const gIslBg=seed=>{const d=gBlob(seed);return `<svg class="gislbg" viewBox="-4 
 function renderGram(){view='gram';renderTabs();mateShow(false);const l=gL();gs.l=l;const C=GRAM[l],u=nat()==='en'?1:0;const n=C.les.length,done=C.les.filter((_,i)=>gSt(l,i).done).length,next=C.les.findIndex((_,i)=>!gSt(l,i).done);
  const node=i=>{const s=gSt(l,i),locked=!s.done&&next>=0&&i>next,cls=s.done?'done':locked?'locked':i===next?'gnext':'';return `<button class="gnode ${cls}" data-gl="${i}" ${locked?'disabled aria-label="Locked lesson"':''}><span class="gnum">${s.done?'✓':locked?'🔒':i+1}</span><span class="gnt">${esc(C.les[i].t[u])}</span></button>`};
  let body='';
- if(gs.mode==='map'){body=`<div class="gmap" id="gmap"><svg class="glinks" id="glinks" aria-hidden="true"></svg>${C.isl.map((is,k)=>{const ids=C.les.map((x,i)=>x.isl===k?i:-1).filter(i=>i>=0),dn=ids.filter(i=>gSt(l,i).done).length;
+ if(gs.mode==='map'){body=`<div class="gmap-intro"><b>🗺️ ${nat()==='en'?'Your grammar learning islands':'Bản đồ hành trình ngữ pháp'}</b><div class="gmap-legend"><span><i></i>${nat()==='en'?'Completed':'Đã hoàn thành'}</span><span class="next"><i></i>${nat()==='en'?'Next lesson':'Bài tiếp theo'}</span><span class="locked"><i></i>${nat()==='en'?'Locked':'Chưa mở'}</span></div></div><div class="gmap" id="gmap"><svg class="glinks" id="glinks" aria-hidden="true"></svg>${C.isl.map((is,k)=>{const ids=C.les.map((x,i)=>x.isl===k?i:-1).filter(i=>i>=0),dn=ids.filter(i=>gSt(l,i).done).length;
    return `<section class="gisl ${k%2?'r':'l'}" data-gi="${k}">${gIslBg(k+3)}<div class="gdec a">${gDec(is[1])}</div><div class="gdec b">${gDec(['boxes','houses','tent','palm','lighthouse'][k%5])}</div><h3 class="gpill">${esc(is[0][u])} <small>${dn}/${ids.length}</small></h3><div class="gnodes">${ids.map(node).join('')}</div><div class="gisprog"><i style="width:${ids.length?dn/ids.length*100:0}%"></i></div><div class="gcompanions">${buddySVG('panda')}${buddySVG('bun')}</div></section>`}).join('')}
    <section class="gisl fin ${C.isl.length%2?'r':'l'}">${gIslBg(11)}<div class="gfin">${gDec('trophy')}<b>${t('gFinish')}</b><small>${done}/${n}</small></div></section></div>`}
  else body=`<div class="glist">${C.isl.map((is,k)=>`<div class="glg"><h3>${esc(is[0][u])}</h3>${C.les.map((x,i)=>x.isl===k?`<button class="gli ${gSt(l,i).done?'done':''}" data-gl="${i}"><span class="gnum">${gSt(l,i).done?'✓':i+1}</span><b>${esc(x.t[u])}</b><small>${esc(x.p.map(p=>p[0][u]).join(' · '))}</small>${gSt(l,i).best!=null?`<em>${gSt(l,i).best}/6</em>`:''}</button>`:'').join('')}</div>`).join('')}</div>`;
