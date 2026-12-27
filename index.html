@@ -697,6 +697,16 @@ body.arfull{overflow:hidden}body.arfull .ov{z-index:50}body.arfull #fx{z-index:5
 .rpad{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;padding:10px 14px 14px;width:100%;max-width:520px;margin:0 auto}.rpad button{font:inherit;font-weight:700;font-size:22px;color:inherit;height:58px;border-radius:18px;border:2px solid var(--line);background:var(--card);touch-action:none}.rpad button:active{background:var(--coral);color:#fff}
 .rlist{display:grid;gap:6px;width:100%}.rlist button{font:inherit;color:inherit;display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 12px;text-align:left}.rlist span{flex:1;opacity:.75}.rlist svg{width:18px;height:18px}
 .arch{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 8px}.arlb{display:block;font-size:13px;opacity:.7;margin-top:6px}.arwho{display:flex;gap:6px;justify-content:center;margin:4px 0 8px}.arwho button{width:56px;height:56px;padding:3px;border-radius:16px;border:2px solid var(--line);background:color-mix(in srgb,var(--coral) 12%,var(--bg));cursor:pointer}.arwho button[aria-pressed=true]{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral)}.arwho svg{width:100%;height:100%}.dend.both .dcard{transform:none}.arch .chip{min-height:40px;padding:6px 12px;font-size:14px}.ovb .arstick{position:sticky;bottom:-24px;background:var(--bg);padding:10px 0 12px;margin-bottom:-12px;z-index:2}.arhero{width:80px;height:80px;margin:0 auto}.arhero svg{width:100%;height:100%}
+/* computer layout */
+.duel.two.desk{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr)}
+.duel.two.desk .dmid{grid-area:1/1/2/3;border-top:0}
+.duel.two.desk .dside{grid-row:2;justify-content:center;gap:18px;max-width:none;margin:0;padding:16px 28px}
+.duel.two.desk .dside>*{width:100%;max-width:460px;align-self:center}
+.duel.two.desk .dside[data-s="0"]{grid-column:1}.duel.two.desk .dside[data-s="1"]{grid-column:2;transform:none;border-left:2px solid var(--line)}
+.duel.two.desk .fighter{width:min(150px,24vh);height:min(150px,24vh)}.duel.desk .dhead{justify-content:center}
+.dans kbd{display:inline-block;min-width:22px;margin-right:8px;padding:0 5px;font:700 13px/20px system-ui,sans-serif;border:1px solid currentColor;border-radius:6px;opacity:.55;vertical-align:2px}
+.wrun .rstage{width:100%;max-width:640px;margin:0 auto}.wrun .rhud{width:100%;max-width:640px;margin:0 auto}
+@media(min-width:760px){.wrun .rstage{border-radius:22px;overflow:hidden}}
 @media(max-height:700px){.dhead .fighter{width:52px;height:52px}.dq strong{font-size:19px}.dans button{min-height:50px;font-size:17px}}
 /* phone polish: kept last so it wins over the base rules */
 .setsec{grid-template-columns:minmax(0,1fr)}.setsec>*{min-width:0}.gi,.card,.gi>*,.card>*,.gd>*{min-width:0}.chip[data-as]{white-space:normal;text-align:left;max-width:100%}
@@ -3128,6 +3138,9 @@ const hearts=(n,max)=>Array.from({length:max},(_,i)=>`<i class="hp ${i<n?'':'gon
 const arLangs=()=>{const L=gLangs().filter(l=>l!==ui());return L.length?L:gLangs()};
 /* words to play with: what was learned, topped up with starter words so a new learner can play too */
 function arPool(l,ok){const good=p=>p.t[l]&&!skipL(p,l)&&ok(clean(p.t[l]),p);let a=learnedPool().filter(good);if(a.length<12){const ids=new Set(a.map(p=>p.id));a=a.concat(PH.filter(p=>usable(p)&&!ids.has(p.id)&&good(p)).slice(0,40))}return a}
+/* a computer: mouse and keyboard, people sit side by side instead of facing each other */
+const arDesk=()=>matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=760;
+const arKeys=[['KeyQ','KeyW','KeyA','KeyS'],['KeyI','KeyO','KeyK','KeyL']],arNum=['Digit1','Digit2','Digit3','Digit4'];
 const arLn=l=>ln(l).replace(/^Tiếng /,'');
 const arTxt=s=>s.replace(/ ([?!:;»])/g,'\u00a0$1');
 const arRom=(p,l)=>showRom(l)&&p.r[l]?p.r[l]:'';
@@ -3143,8 +3156,8 @@ function duelSetup(){
   ${arChips('mode',[['two',AT('2 người, 1 máy','2 players')],['bot',AT('Đấu với máy','Vs computer')]],c.mode)}
   <b class="arlb">${AT('Tiếng','Language')}</b>${arChips('lang',[['mix',AT('Trộn','Mixed')],...arLangs().map(l=>[l,arLn(l)])],c.lang)}
   ${c.mode==='bot'?`<b class="arlb">${AT('Máy chơi','Computer')}</b>${arChips('bot',[['easy',AT('Chậm','Easy')],['mid',AT('Vừa','Medium')],['hard',AT('Nhanh','Fast')]],c.bot)}`:''}
-  <b class="arlb">${c.mode==='bot'?AT('Bạn','You'):AT('Người 1 (nửa dưới)','Player 1 (bottom)')}</b>${pickRow('a')}
-  <b class="arlb">${c.mode==='bot'?AT('Đối thủ','Opponent'):AT('Người 2 (nửa trên)','Player 2 (top)')}</b>${pickRow('b')}
+  <b class="arlb">${c.mode==='bot'?AT('Bạn','You'):arDesk()?AT('Người 1 (bên trái, phím Q W A S)','Player 1 (left, keys Q W A S)'):AT('Người 1 (nửa dưới)','Player 1 (bottom)')}</b>${pickRow('a')}
+  <b class="arlb">${c.mode==='bot'?AT('Đối thủ','Opponent'):arDesk()?AT('Người 2 (bên phải, phím I O K L)','Player 2 (right, keys I O K L)'):AT('Người 2 (nửa trên)','Player 2 (top)')}</b>${pickRow('b')}
   <div class="acts arstick"><button class="btn pri" id="o1">${AT('Vào trận','Fight')}</button><button class="btn soft" id="o2">${t('close')}</button></div>`);
   const box=document.getElementById('ov');arBind(box,c,k=>{save();if(k==='mode'){const sc=box.querySelector('.ovb'),y=sc?sc.scrollTop:0;draw();const s2=box.querySelector('.ovb');if(s2)s2.scrollTop=y}});
   document.getElementById('o1').onclick=()=>{save();closeOv();startDuel()};document.getElementById('o2').onclick=closeOv};
@@ -3152,20 +3165,33 @@ function duelSetup(){
 }
 function startDuel(){
  stopGame();lesson=null;view='game';renderTabs();mateShow(false);
- const c=duelCfg(),two=c.mode==='two',MAX=5,timers=[];
+ const c=duelCfg(),two=c.mode==='two',desk=arDesk(),MAX=5,timers=[];
  const g=game={kind:'duel',i:0,n:0,ok:0,xp:0};
  const later=(f,ms)=>timers.push(setTimeout(()=>{if(game===g&&document.body.contains(root))f();else close()},ms));
  const stopT=()=>{timers.splice(0).forEach(clearTimeout)};
  let hp=[MAX,MAX],q=null,out=[false,false],done=true,round=0;
  const names=two?[AT('Người 1','Player 1'),AT('Người 2','Player 2')]:[AT('Bạn','You'),BUDDY[c.b][ui()]];
  document.querySelectorAll('.duel').forEach(x=>x.remove());
- const root=document.createElement('div');root.className='duel '+(two?'two':'solo');document.body.append(root);document.body.classList.add('arfull');
- function close(){stopT();root.remove();document.body.classList.remove('arfull')}
+ const root=document.createElement('div');root.className='duel '+(two?'two':'solo')+(desk?' desk':'');document.body.append(root);document.body.classList.add('arfull');
+ function close(){stopT();removeEventListener('keydown',key);root.remove();document.body.classList.remove('arfull')}
  const fighter=i=>`<div class="fighter f${i}" data-f="${i}">${buddySVG(i?c.b:c.a)}</div>`;
  const side=i=>`<section class="dside" data-s="${i}"><div class="dhead">${fighter(i)}<div class="dinfo"><b>${names[i]}</b><div class="hps" data-hp="${i}"></div></div></div><div class="dq" data-q="${i}"></div><div class="dans" data-a="${i}"></div></section>`;
  const x=`<button class="ib" data-x aria-label="${t('close')}">${IC.x}</button>`;
  root.innerHTML=two?`${side(1)}<div class="dmid"><span data-st></span>${x}</div>${side(0)}`
   :`<div class="dtop"><b>${AT('Đấu tay đôi','Word duel')}</b>${x}</div><div class="arena">${[0,1].map(i=>`<div class="corner">${fighter(i)}<b>${names[i]}</b><div class="hps" data-hp="${i}"></div></div>`).join('')}</div><div class="dmid"><span data-st></span></div><section class="dside" data-s="0"><div class="dq" data-q="0"></div><div class="dans" data-a="0"></div><button class="btn soft dhint" data-hint></button></section>`;
+ function key(e){
+  if(game!==g||!root.isConnected)return close();
+  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+  const d=root.querySelector('.dend');
+  if(e.code==='Escape'){e.preventDefault();if(!d)root.querySelector('[data-x]').click();else d.querySelector('[data-go]')?.click();return}
+  if(d)return;
+  let i=-1,n=-1;
+  if(two){arKeys.forEach((k,s)=>{const m=k.indexOf(e.code);if(m>=0){i=s;n=m}})}
+  else{n=Math.max(arNum.indexOf(e.code),arNum.indexOf(e.code.replace('Numpad','Digit')));if(n>=0)i=0}
+  const b=i<0?null:root.querySelectorAll(`[data-a="${i}"] button`)[n];
+  if(b){e.preventDefault();if(!b.disabled)answer(i,b.dataset.w,b)}
+ }
+ addEventListener('keydown',key);
  root.querySelector('[data-x]').onclick=()=>{if(root.querySelector('.dend'))return;stopT();
   const d=document.createElement('div');d.className='dend'+(two?' both':'');d.innerHTML=`<div class="dcard"><h2>${AT('Tạm dừng','Paused')}</h2><button class="btn pri" data-go>${AT('Đấu tiếp','Resume')}</button><button class="btn soft" data-home>${AT('Thoát trận','Leave match')}</button></div>`;root.append(d);
   d.querySelector('[data-go]').onclick=()=>{d.remove();paintHp();const w=hp.findIndex(h=>h<=0);if(w>=0)end(1-w);else newRound()};
@@ -3183,7 +3209,7 @@ function startDuel(){
   q={p,l,word,opts:shuf(opts)};
   sides.forEach(i=>{$(`[data-q="${i}"]`).innerHTML=`<small>${AT('Chọn từ','Pick the word in')} ${ln(l)}</small><strong>${esc(mean(p))}</strong>`;
    const a=$(`[data-a="${i}"]`),order=two&&i?shuf(q.opts):q.opts;
-   a.innerHTML=order.map(w=>`<button data-w="${esc(w)}" lang="${LANG[l].code}">${esc(arTxt(w))}</button>`).join('');
+   a.innerHTML=order.map((w,n)=>`<button data-w="${esc(w)}" lang="${LANG[l].code}">${desk?`<kbd aria-hidden="true">${two?arKeys[i][n].slice(3):n+1}</kbd>`:''}${esc(arTxt(w))}</button>`).join('');
    a.querySelectorAll('button').forEach(b=>b.classList.toggle('long',b.dataset.w.length>12));
    a.querySelectorAll('button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();answer(i,b.dataset.w,b)}));
    a.querySelectorAll('button').forEach(b=>b.onclick=e=>{if(!e.detail)answer(i,b.dataset.w,b)});
@@ -3237,7 +3263,7 @@ function runSetup(){
  openOv(`<div class="arhero">${buddySVG(P().buddy)}</div><h2>${AT('Chạy gom chữ','Word Run')}</h2><p class="mut">${AT('Gom từng chữ theo đúng thứ tự để ghép thành từ. Né vali bằng cách đổi làn hoặc nhảy qua. Nhặt bóng đèn để được gợi ý.','Collect the letters in order to build the word. Dodge or jump over suitcases. Grab light bulbs for hints.')}</p>
  <b class="arlb">${AT('Tiếng','Language')}</b>${arChips('lang',arLangs().map(l=>[l,arLn(l)]),c.lang)}
  <b class="arlb">${AT('Tốc độ','Speed')}</b>${arChips('speed',[['slow',AT('Thong thả','Relaxed')],['fast',AT('Nhanh','Fast')]],c.speed)}
- <p class="mut small">${AT('Vuốt trái, phải để đổi làn. Vuốt lên để nhảy.','Swipe left or right to change lane, up to jump.')}</p>
+ <p class="mut small">${arDesk()?AT('Phím ← → để đổi làn, ↑ hoặc phím cách để nhảy, Esc để tạm dừng.','Arrow keys change lane, up or space jumps, Esc pauses.'):AT('Vuốt trái, phải để đổi làn. Vuốt lên để nhảy.','Swipe left or right to change lane, up to jump.')}</p>
  <div class="acts arstick"><button class="btn pri" id="o1">${AT('Bắt đầu chạy','Start running')}</button><button class="btn soft" id="o2">${t('close')}</button></div>`);
  arBind(document.getElementById('ov'),c,save);
  document.getElementById('o1').onclick=()=>{save();closeOv();startRun()};document.getElementById('o2').onclick=closeOv;
@@ -3265,7 +3291,7 @@ function startRun(){
  function close(){over=true;removeEventListener('keydown',key);removeEventListener('resize',size);document.removeEventListener('visibilitychange',vis);root.remove();document.body.classList.remove('arfull')}
  function size(){const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
  const move=m=>{if(paused||over)return;if(m===0){if(jump<=0){jump=.7;sfx('tap')}}else lane=Math.max(0,Math.min(2,lane+m))};
- function key(e){const m={ArrowLeft:-1,ArrowRight:1,ArrowUp:0,' ':0}[e.key];if(m!==undefined){e.preventDefault();move(m)}}
+ function key(e){if(e.code==='Escape'&&!over){e.preventDefault();pause(!root.querySelector('.dend'));return}if(paused||over)return;const m={ArrowLeft:-1,ArrowRight:1,ArrowUp:0,' ':0}[e.key];if(m!==undefined){e.preventDefault();move(m)}}
  let sx=0,sy=0,sw=false;cv.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;sw=true});
  cv.addEventListener('pointermove',e=>{if(!sw)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>28&&Math.abs(dx)>Math.abs(dy)){move(Math.sign(dx));sw=false}else if(dy<-28){move(0);sw=false}});
  cv.addEventListener('pointerup',()=>sw=false);
