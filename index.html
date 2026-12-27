@@ -371,6 +371,7 @@ body{--deep:color-mix(in srgb,var(--coral) 74%,var(--ink));--tint:color-mix(in s
 .gopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.gopt{display:grid;gap:2px;justify-items:center;font-size:19px;min-height:56px}.gopt .apr{font-size:13px}
 .gend{display:grid;justify-items:center;gap:8px;text-align:center}.gend .apc{width:120px}
 .gplres{display:grid;gap:8px}.gplr{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--sheet);border:2px solid var(--tline)}.gplr em{font-style:normal;font-weight:700;color:var(--deep)}.gplr.weak{border-color:#f3b4ae}.gplr.weak em{color:#c2332b}
+.m3xa svg{width:18px;height:18px;vertical-align:-3px;display:inline-block}
 .m3mode{position:absolute;left:10px;top:10px;z-index:1001;font:inherit;font-weight:700;font-size:13px;border:0;border-radius:999px;padding:9px 14px;background:#fffffff0;color:#2a1630;box-shadow:0 4px 14px #0002;cursor:pointer}
 .m3x{position:absolute;left:10px;right:10px;bottom:10px;z-index:1001;display:none;flex-direction:column;gap:6px;background:#fffffff0;color:#2a1630;border-radius:20px;padding:8px;box-shadow:0 6px 18px #0002}
 .m3.xp .m3x{display:flex;max-width:520px;margin:0 auto}.m3.xp .m3ui .m3b[data-z="0"]{display:none}.m3xr{display:flex;gap:8px;align-items:center}.m3x p{margin:0;font-size:13.5px;line-height:1.4;text-align:center;padding:0 4px}.m3xa{display:flex;gap:8px}.m3xa button{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:inherit;font-weight:700;font-size:14px;border:0;border-radius:999px;padding:9px 10px;background:var(--coral);color:#fff;cursor:pointer}.m3xa button[data-a=say]{background:#2a1630}.m3xt{flex:1;display:grid;text-align:center;line-height:1.35}.m3xt b{font-size:18px}.m3xt small{font-size:12px;opacity:.75}.m3x .m3b{flex:none;font-size:24px}.m3x .m3b:disabled{opacity:.3}
@@ -400,8 +401,8 @@ html.fclassic :is(.opt,.chip,.btn,.tile,input,textarea,select){font-family:var(-
 html.fclassic .apl b,html.fclassic .ntw b{font-family:var(--fb)}
 .bi{width:20px;height:20px;flex:none;vertical-align:-4px}.hubi svg{width:30px;height:30px;color:var(--coral)}.hic{display:flex;align-items:center;gap:10px}.hic svg{width:28px;height:28px;flex:none;color:var(--coral)}
 @media(max-width:620px){
- .row:has(>[data-trl]),.row:has(>[data-ppl]),.row:has(>[data-tl]),.row:has(>[data-sl]),.row:has(>[data-kl]),.row:has(>[data-cl]),.row:has(>[data-al]),.row:has(>[data-sc]),.row:has(>[data-ps]),.row:has(>[data-pl]){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px}
- .row:has(>[data-trl])>*,.row:has(>[data-ppl])>*,.row:has(>[data-tl])>*,.row:has(>[data-sl])>*,.row:has(>[data-kl])>*,.row:has(>[data-cl])>*,.row:has(>[data-al])>*,.row:has(>[data-sc])>*,.row:has(>[data-ps])>*,.row:has(>[data-pl])>*{flex:none}
+ .row:has(>.chip[data-trl]),.row:has(>.chip[data-apl]),.row:has(>.chip[data-lp]),.row:has(>.chip[data-cm]),.row:has(>.chip[data-ppl]),.row:has(>.chip[data-tl]),.row:has(>.chip[data-sl]),.row:has(>.chip[data-kl]),.row:has(>.chip[data-cl]),.row:has(>.chip[data-al]),.row:has(>.chip[data-sc]),.row:has(>.chip[data-ps]),.row:has(>.chip[data-pl]){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px}
+ .row:has(>.chip[data-trl])>*,.row:has(>.chip[data-apl])>*,.row:has(>.chip[data-lp])>*,.row:has(>.chip[data-cm])>*,.row:has(>.chip[data-ppl])>*,.row:has(>.chip[data-tl])>*,.row:has(>.chip[data-sl])>*,.row:has(>.chip[data-kl])>*,.row:has(>.chip[data-cl])>*,.row:has(>.chip[data-al])>*,.row:has(>.chip[data-sc])>*,.row:has(>.chip[data-ps])>*,.row:has(>.chip[data-pl])>*{flex:none}
  .triph .tcb{display:none}
  #mate{opacity:0}#mate:has(.mb.on){opacity:1}
 }
@@ -669,6 +670,18 @@ html.fclassic .apl b,html.fclassic .ntw b{font-family:var(--fb)}
 .tones svg{width:64px;height:44px}
 .tones b{font-size:22px}
 .tones small{color:var(--mut);font-size:12px;text-align:center}
+/* phone polish: kept last so it wins over the base rules */
+.setsec{grid-template-columns:minmax(0,1fr)}.setsec>*{min-width:0}.gi,.card,.gi>*,.card>*,.gd>*{min-width:0}.chip[data-as]{white-space:normal;text-align:left;max-width:100%}
+.tngrid{display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:6px}
+@media(max-width:620px){
+.tngrid{grid-template-columns:62px repeat(3,minmax(0,1fr));gap:4px}.tngrid .chip{padding:6px 2px;font-size:12px!important;min-width:0;overflow-wrap:anywhere}.tngrid .chip small{font-size:10.5px}.tngrid>b{font-size:12px!important}
+.romq{min-height:30px;padding:3px 10px;font-size:12px}.mini{min-height:34px;padding:5px 12px}.mini.wrx{min-width:38px}
+.stamps{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stamp svg{width:70px;height:70px}.stamp span{font-size:12.5px}.stamp small{font-size:11.5px}
+.games{grid-template-columns:1fr 1fr;gap:10px}.game{padding:12px;min-height:0;align-content:start}.game b{font-size:15px}.game>span:not(.lk){font-size:12.5px;line-height:1.45}.game .lk{position:static;justify-self:start;order:-1;font-size:11px}
+}
+@media(max-width:620px){#mate{pointer-events:none}#mateTxt{font-size:13px;max-width:190px;padding:7px 10px}}
+:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:620px){.fig{height:max(320px,calc(100svh - 420px));min-height:0}.ph{flex-wrap:nowrap}.ph h2{flex:1;min-width:0;font-size:22px}.ph .romq,.ph>.mut{flex:none;margin-left:0}}
 </style>
 
 <script>/**
@@ -2209,7 +2222,7 @@ function gExp(l){if(!GEXP[l]){const m=new Map();(GLOSS[l]||'').split('\n').forEa
 /* ================= i18n ================= */
 const T={
 vi:{app:'Hộ Chiếu Ngôn Ngữ',focus:'Tập trung',brk:'Giải lao',
-navHome:'Hành trình',navLearn:'Bài học',navPron:'Phát âm',navCult:'Ngữ pháp',navWords:'Sổ tay',
+navHome:'Nhà',navLearn:'Bài học',navPron:'Phát âm',navCult:'Ngữ pháp',navWords:'Sổ tay',
 s1t:'Chào bạn, mình chuẩn bị hộ chiếu nhé',s1d:'Vài bước ngắn, mỗi bước chỉ vài lựa chọn. Bạn sửa lại được bất cứ lúc nào.',name:'Tên của bạn trong chuyến đi',namePh:'Ví dụ: Minh Anh',native:'Ngôn ngữ mẹ đẻ (dùng để giải thích nghĩa)',
 s2t:'Bạn muốn học tiếng nào?',s2d:'Chọn một hoặc nhiều. Chọn nhiều thì mỗi từ hiện song song các ngôn ngữ, kèm giải thích bằng tiếng mẹ đẻ.',lvlQ:'Bạn đang biết đến đâu?',pickOne:'Chọn ít nhất một ngôn ngữ ở trên.',lv0:'Mới bắt đầu',lv1:'Biết chút ít',lv2:'Nói được cơ bản',isNative:'tiếng mẹ đẻ của bạn',natQ:'Tiếng mẹ đẻ của bạn',natD:'App không xếp ngôn ngữ này vào danh sách học.',natLearn:'đang học',natOnly:'Bạn đang chỉ học {0}, nên chưa thể chọn nó làm tiếng mẹ đẻ. Thêm một ngôn ngữ khác ở bên dưới trước rồi chọn lại nhé.',natMoved:'Đã bỏ {0} khỏi danh sách học vì đó là tiếng mẹ đẻ của bạn.',natSaved:'Đã lưu tiếng mẹ đẻ: {0}.',meanQ:'Giải thích nghĩa bằng',meanD:'Nghĩa của từ, bản dịch câu và giải thích ngữ pháp có sẵn bằng tiếng Việt và tiếng Anh.',meanSaved:'Từ giờ nghĩa và giải thích hiện bằng {0}.',
 s3t:'Học để làm gì?',s3d:'Ứng dụng chọn bài và tốc độ theo mục tiêu này.',talk:'Giao tiếp',talkD:'Làm quen, mua sắm, gọi món, gặp bạn, hẹn hò',exam:'Luyện thi',examD:'thêm bộ từ thi, trò chơi nhanh hơn',
@@ -2307,7 +2320,7 @@ listenOffMsg:'Bạn đang bật “Không nghe được”. Bấm nút tai nghe 
 trip:{travel:'Chuyến đi {0}',friends:'Gặp bạn ở {0}',love:'Hẹn hò ở {0}'},
 },
 en:{app:'Language Passport',focus:'Focus',brk:'Break',
-navHome:'Journey',navLearn:'Lesson',navPron:'Speaking',navCult:'Grammar',navWords:'Notebook',
+navHome:'Home',navLearn:'Lesson',navPron:'Speaking',navCult:'Grammar',navWords:'Notebook',
 s1t:'Hi! Let\'s get your passport ready',s1d:'A few short steps with just a few choices each. You can change them any time.',name:'Your name on this trip',namePh:'e.g. Alex',native:'Native language (used to explain meanings)',
 s2t:'Which languages do you want to learn?',s2d:'Pick one or several. With several, every word shows side by side in each language, explained in your native language.',lvlQ:'How much do you know already?',pickOne:'Pick at least one language above.',lv0:'Total beginner',lv1:'A little',lv2:'Basic conversation',isNative:'your native language',natQ:'Your native language',natD:'The app keeps this language out of your study list.',natLearn:'studying',natOnly:'You are only studying {0}, so it can\'t be your native language yet. Add another language below first, then choose again.',natMoved:'{0} was removed from your study list because it is your native language.',natSaved:'Native language saved: {0}.',meanQ:'Explain meanings in',meanD:'Word meanings, sentence translations and grammar notes are available in Vietnamese and English.',meanSaved:'Meanings and explanations now show in {0}.',
 s3t:'What are you learning for?',s3d:'Lessons and game speed follow this goal.',talk:'Conversation',talkD:'Meeting people, shopping, ordering, friends, dates',exam:'Exam prep',examD:'adds an exam word set and faster games',
@@ -2668,7 +2681,7 @@ function renderTabs(){
  const el=document.getElementById('tabs'),show=!!P()&&!!S.ui&&!['setup','uipick'].includes(view);
  el.classList.toggle('hide',!show);document.body.classList.toggle('hasnav',show);if(!show)return;
  const cur=view==='lesson'?'learn':(view==='game'||view==='read'||view==='compose')?'home':view==='tenses'?'cult':view==='me'||view==='kitchen'?'home':view==='review'?'words':view==='lvl'||view==='lvc'||view==='trip'||view==='passport'||['airport','fly','trolley','clock','cal','ftest'].includes(view)?'path':view==='fix'||view==='video'||view==='group'?'home':view==='books'||view==='lap'||view==='k214'||view==='notes'||view==='gram'||view==='glesson'||view==='gplace'?'cult':view==='script'?'cult':view==='text'?'ask':view;
- el.innerHTML=[['home','navHome',IC.home],['path','navPath',IC.route],['learn','navLearn',IC.book],['pron','navPron',IC.wave],['cult','navCult',IC.globe],['words','navWords',IC.list],['ask','navAsk',IC.chat]].map(([k,l,i])=>`<button data-nav="${k}" ${cur===k?'aria-current="page"':''}>${i}<span>${k==='ask'?esc(BUDDY[P().buddy][ui()]):t(l)}</span></button>`).join('');
+ el.innerHTML=[['home','navHome',IC.home],['path','navPath',IC.route],['learn','navLearn',IC.book],['pron','navPron',IC.wave],['cult','navCult',IC.globe],['words','navWords',IC.list],['ask','navAsk',IC.chat]].map(([k,l,i])=>`<button data-nav="${k}" ${cur===k?'aria-current="page"':''}>${i}<span>${k==='ask'?(ui()==='en'?'Ask':'Hỏi đáp'):t(l)}</span></button>`).join('');
  el.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const k=b.dataset.nav;const go=()=>{if(k==='home')goHome();else if(k==='learn')startLesson();else{stopGame();lesson=null;view=k;rerender();window.scrollTo(0,0)}};if((game||lesson)&&k!==cur)return askQuit(go);go()});
 }
 document.getElementById('setBtn').innerHTML=IC.gear;
@@ -2795,7 +2808,7 @@ function renderSetup(){
 /* ================= home ================= */
 function renderHome(){
  view='home';renderTabs();mateShow(false);
- const p=P(),left=Math.max(0,p.days-dayDiff(p.start,td())),dest=p.langs.map(city).join(' · ');
+ const p=P(),left=Math.max(0,p.days-dayDiff(p.start,td())),dest=p.langs.map(city).slice(0,3).join(' · ')+(p.langs.length>3?' · +'+(p.langs.length-3):'');
  const goalSec=p.mins*60,pct=Math.min(100,Math.round(S.sec/goalSec*100)),q=S.quest||{},cf=2*Math.PI*38;
  const tops=myTopics(),allW=PH.filter(x=>tops.includes(x.s)&&usable(x)),lrn=allW.filter(fullyLearned).length;
  const un=unlearned(),nextW=un.slice(0,5),lp=learnedPool();
@@ -2830,13 +2843,13 @@ function renderHome(){
  <section class="next">
   <div><h2>${t('nextH')}${S.scene!=='all'?' · '+esc(topName(S.scene)):''}</h2>
    ${nextW.length?`<p style="margin:6px 0 0;opacity:.85">${t('nextD')}</p><div class="words">${nextW.map(w=>`<span>${esc(w.adv?w.t.en:mean(w))}</span>`).join('')}</div>`:`<p style="margin:6px 0 0;opacity:.85">${t('allDone')}</p>`}</div>
-  <div class="acts"><button class="btn pri" id="learn">${nextW.length?t('startLesson'):t('review')}</button><button class="btn" id="meB">${t('aMe')}</button><button class="btn" id="pronB">${t('navPron')}</button><button class="btn" id="cultB">${t('navCult')}</button></div>
+  <div class="acts"><button class="btn pri" id="learn">${nextW.length?t('startLesson'):t('review')}</button><button class="btn" id="meB">${t('aMe')}</button></div>
  </section>
  <section class="sec"><h2>${t('langH')}</h2><div class="row" style="margin-top:10px">
   ${p.langs.length>1?`<button class="chip" data-vw="all" aria-pressed="${S.view==='all'}">${t('parallel',p.langs.length)}<small>${esc(p.langs.map(ln).join(' + '))}</small></button>`:''}
   ${p.langs.map(l=>`<button class="chip" data-vw="${l}" aria-pressed="${S.view===l||p.langs.length===1}">${ln(l)}<small>${[t('lv0'),t('lv1'),t('lv2'),t('lv3')][lvl(l)]} · ${t(FKEYS.find(f=>f[0]===focusOf(l))[1])}</small></button>`).join('')}
   <button class="chip" id="mngL" style="border-style:dashed">+ ${t('manageLang')}<small>${t('manageLangD')}</small></button>
-  <button class="chip" id="romT" aria-pressed="${p.langs.some(l=>romName(l)&&showRom(l))}">${t('romT')}<small>${p.langs.filter(l=>romName(l)).map(l=>romName(l)+(showRom(l)?' ✓':' ✕')).join(' · ')}</small></button>
+  <button class="chip" id="romT" aria-pressed="${p.langs.some(l=>romName(l)&&showRom(l))}">${t('romT')}<small>${[...new Set(p.langs.filter(l=>romName(l)).map(l=>romName(l)+(showRom(l)?' ✓':' ✕')))].join(' · ')}</small></button>
  </div>${skipInfo()}</section>
  <section class="sec"><h2>${t('topH')}</h2><p class="mut sub">${t('topSub')}</p><div class="stamps">
   <button class="stamp" data-sc="all" aria-pressed="${S.scene==='all'}">${stampSVG('var(--plumbg)',Math.round(lrn/Math.max(1,allW.length)*100))}<span>${t('all')}</span><small>${t('learnedN',lrn,allW.length)}</small></button>
@@ -2845,7 +2858,7 @@ function renderHome(){
  </section>
  ${skillsHTML()}
  <section class="sec"><h2>${t('gamesH')}</h2><p class="mut sub">${t('gamesSub')}</p><div class="games">
-  ${[['flash','gFlash','gFlashD'],['shoot','gShoot','gShootD'],['build','gBuild','gBuildD'],['listen','gListen','gListenD'],['match','gMatch','gMatchD']].map(([k,a,b])=>{const lk=gameAvail[k]<need[k];return `<button class="game ${lk?'lock':''}" data-g="${k}">${lk?`<span class="lk">${t('locked',need[k]-gameAvail[k])}</span>`:''}${GAMEART[k]}<b>${t(a)}</b><span>${t(b)}</span></button>`}).join('')}<button class="game" id="kB">${kitchenSVG(RECIPES[0],5,true).replace('style="width:100%;max-width:220px;height:auto"','style="width:48px;height:52px"')}<b>${t('gKitchen')}</b><span>${t('gKitchenD')}</span></button><button class="game" id="apGo">${apIcon('board').replace('<svg','<svg style="width:52px;height:52px"')}<b>${t('apG')}</b><span>${t('apGD')}</span></button><button class="game" id="gGo"><span style="font-size:40px;line-height:52px">📘</span><b>${t('gH')}</b><span>${t('gHomeD')}</span></button>
+  ${[['flash','gFlash','gFlashD'],['shoot','gShoot','gShootD'],['build','gBuild','gBuildD'],['listen','gListen','gListenD'],['match','gMatch','gMatchD']].map(([k,a,b])=>{const lk=gameAvail[k]<need[k];return `<button class="game ${lk?'lock':''}" data-g="${k}">${lk?`<span class="lk">${t('locked',need[k]-gameAvail[k])}</span>`:''}${GAMEART[k]}<b>${t(a)}</b><span>${t(b)}</span></button>`}).join('')}<button class="game" id="kB">${kitchenSVG(RECIPES[0],5,true).replace('style="width:100%;max-width:220px;height:auto"','style="width:48px;height:52px"')}<b>${t('gKitchen')}</b><span>${t('gKitchenD')}</span></button><button class="game" id="apGo">${apIcon('board').replace('<svg','<svg style="width:52px;height:52px"')}<b>${t('apG')}</b><span>${t('apGD')}</span></button><button class="game" id="gGo"><span style="font-size:40px;line-height:52px">${IC.book.replace('<svg','<svg style="width:48px;height:48px;color:var(--coral)"')}</span><b>${t('gH')}</b><span>${t('gHomeD')}</span></button>
  </div></section></div>`;
  app.querySelectorAll('[data-vw]').forEach(b=>b.onclick=()=>{S.view=b.dataset.vw;save();renderHome()});
  app.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{S.scene=b.dataset.sc;save();const y=scrollY;renderHome();scrollTo(0,y)});
@@ -2853,8 +2866,8 @@ function renderHome(){
  document.getElementById('romT').onclick=()=>{romMenu()};
  document.getElementById('learn').onclick=()=>nextW.length?startLesson():startGame('flash',true);
  document.getElementById('meB').onclick=()=>{view='me';rerender();scrollTo(0,0)};
- document.getElementById('pronB').onclick=()=>{view='pron';rerender();scrollTo(0,0)};
- document.getElementById('cultB').onclick=()=>{view='cult';rerender();scrollTo(0,0)};
+ 
+ 
  document.getElementById('bud').onclick=pickBuddy;
  bindPlan();
  const trB=document.getElementById('tripB');if(trB)trB.onclick=()=>{view='trip';rerender();scrollTo(0,0)};
@@ -3456,12 +3469,14 @@ function drawWrite(){
 /* ================= reading ================= */
 let rd=null;
 function readList(){const L=gLangs();return READ.filter(x=>L.includes(x.l)&&!(lvl(x.l)>=3&&/A/.test(x.lv)))}
+function langPick(list,cur){const L=[...new Set(list.map(x=>x.l))];const l=L.includes(cur)?cur:L[0];return [l,L.length>1?`<div class="row" style="margin-bottom:12px">${L.map(k=>`<button class="chip" data-lp="${k}" aria-pressed="${k===l}">${ln(k)}</button>`).join('')}</div>`:'']}
 function renderRead(){
  view='read';renderTabs();mateShow(!!rd);
  if(!rd){
-  const list=readList();
-  app.innerHTML=`<div class="wrap play enter"><div class="ph"><h2>${t('rdH')}</h2></div><p class="mut" style="margin-top:-8px">${t('rdPick')}</p>
-  ${list.length?`<div class="rlist">${list.map(x=>`<button class="rcard" data-rp="${x.id}"><span class="lvb" style="justify-self:start">${x.lv}</span><b style="font-size:18px">${esc(x.title[ui()==='en'?1:0])}</b><span class="mut small">${ln(x.l)} · ${t('rdQs',x.vocab.length+x.qs.length+1)}</span></button>`).join('')}</div>`:`<p>${t('rdNone')}</p>`}</div>`;
+  const all=readList(),[pl,bar]=langPick(all,renderRead.l),list=all.filter(x=>x.l===pl);
+  app.innerHTML=`<div class="wrap play enter"><div class="ph"><h2>${t('rdH')}</h2></div><p class="mut" style="margin-top:-8px">${t('rdPick')}</p>${bar}
+  ${list.length?`<div class="rlist">${list.map(x=>`<button class="rcard" data-rp="${x.id}"><span class="lvb" style="justify-self:start">${x.lv}</span><b style="font-size:18px">${esc(x.title[ui()==='en'?1:0])}</b><span class="mut small">${t('rdQs',x.vocab.length+x.qs.length+1)}</span></button>`).join('')}</div>`:`<p>${t('rdNone')}</p>`}</div>`;
+  app.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{renderRead.l=b.dataset.lp;renderRead()});
   app.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>startRead(b.dataset.rp));return;
  }
  const x=rd.x,u=nat()==='en'?1:0,q=rd.tasks[rd.i],trT=x.tr[u]||x.tr[1-u];
@@ -3514,10 +3529,11 @@ function renderCompose(){
  view='compose';renderTabs();mateShow(!!cp);
  const u=ui()==='en'?1:0;
  if(!cp){
-  const list=composeList();
-  app.innerHTML=`<div class="wrap play enter"><div class="ph"><h2>${t('cpH')}</h2></div><p class="mut" style="margin-top:-8px">${t('cpD')}</p>
-  <div class="note"><b>${t('wnH')}</b>${P().langs.filter(k=>WNOTE[k]).map(k=>`<div class="small">${ln(k)}: ${esc(LT(WNOTE[k]))}</div>`).join('')}</div>
-  ${list.length?`<div class="rlist">${list.map(x=>`<button class="rcard" data-cp="${x.id}"><span class="lvb" style="justify-self:start">${x.lv}</span><b style="font-size:18px">${esc(x.title[u])}</b><span class="mut small">${ln(x.l)} · ${esc(x.hint[u])}</span></button>`).join('')}</div>`:`<p>${t('rdNone')}</p>`}</div>`;
+  const all=composeList(),[pl,bar]=langPick(all,renderCompose.l),list=all.filter(x=>x.l===pl);
+  app.innerHTML=`<div class="wrap play enter"><div class="ph"><h2>${t('cpH')}</h2></div><p class="mut" style="margin-top:-8px">${t('cpD')}</p>${bar}
+  ${WNOTE[pl]?`<div class="note"><b>${t('wnH')}</b><div class="small">${esc(LT(WNOTE[pl]))}</div></div>`:''}
+  ${list.length?`<div class="rlist">${list.map(x=>`<button class="rcard" data-cp="${x.id}"><span class="lvb" style="justify-self:start">${x.lv}</span><b style="font-size:18px">${esc(x.title[u])}</b><span class="mut small">${esc(x.hint[u])}</span></button>`).join('')}</div>`:`<p>${t('rdNone')}</p>`}</div>`;
+  app.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{renderCompose.l=b.dataset.lp;renderCompose()});
   app.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const x=WPROMPTS.find(w=>w.id===b.dataset.cp);cp={x,text:'',res:null,busy:false,model:false};renderCompose();scrollTo(0,0)});return;
  }
  const x=cp.x,l=x.l,n=wordCount(cp.text,l),used=x.words.filter(w=>cp.text.toLowerCase().includes(w.toLowerCase()));
@@ -3636,7 +3652,7 @@ function renderTenses(){
  const times=[t('tPast'),t('tPres'),t('tFut')],asp=[t('aS'),t('aC'),t('aP'),t('aPC')];
  const list=[];const sp=x=>{list.push(x);return list.length-1};
  app.innerHTML=`<div class="wrap play enter" style="max-width:1000px"><div class="ph"><h2>${t('tnH')}</h2></div><p class="mut" style="margin-top:-8px">${t('tnD')}</p>
- <div style="overflow-x:auto"><div style="display:grid;grid-template-columns:110px repeat(3,minmax(120px,1fr));gap:6px;min-width:500px">
+ <div><div class="tngrid">
   <span></span>${times.map(x=>`<b style="text-align:center">${x}</b>`).join('')}
   ${asp.map((a,ai)=>`<b style="align-self:center;font-size:14px">${a}</b>${[0,1,2].map(ti=>{const x=TENSES.find(z=>z.t===ti&&z.a===ai);return `<button class="chip" data-tn="${x.id}" aria-pressed="${x.id===te.id}" style="text-align:center;font-size:14px">${esc(x.n[1])}<small>${esc(x.n[0])}</small></button>`}).join('')}`).join('')}
  </div></div>
@@ -4257,7 +4273,7 @@ function renderText(){
  ${off?`<div class="note">${t('tcOff')}</div>`:''}
  <div class="phone"><div class="phead"><span class="pav">${esc([...F[0]][0])}</span><span><b lang="${LANG[l].code}">${esc(F[0])}</b>${F[1]?` <span class="small mut">${esc(F[1])}</span>`:''}<br><span class="small" style="color:var(--ok)">● ${t('tcOnline')} · ${esc(lvName(l))}</span></span><span style="margin-left:auto">${romBtn(l)}</span></div>
   <div class="pmsgs" id="tcLog">${log.map((m,k)=>tcBubble(m,k,l)).join('')}${tcBusy?`<div class="pb f typing"><i></i><i></i><i></i></div>`:''}</div>
-  <div class="pin"><button class="ib" id="tcHelp" title="${esc(t('hpH'))}" aria-label="${esc(t('hpH'))}" style="flex:none">🆘</button><textarea class="fld" id="tcIn" rows="1" placeholder="${esc(t('tcPh',ln(l)))}" lang="${LANG[l].code}"></textarea><button class="btn pri" id="tcSend" ${tcBusy?'disabled':''}>${t('askSend')}</button></div></div>
+  <div class="pin"><button class="ib" id="tcHelp" title="${esc(t('hpH'))}" aria-label="${esc(t('hpH'))}" style="flex:none">?</button><textarea class="fld" id="tcIn" rows="1" placeholder="${ui()==='en'?'Message…':'Nhắn tin…'}" lang="${LANG[l].code}"></textarea><button class="btn pri" id="tcSend" ${tcBusy?'disabled':''}>${t('askSend')}</button></div></div>
  <p class="small mut">${t('tcPriv')}</p></div>`;
  app.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{renderText.l=b.dataset.tl;renderText()});
  const cl=document.getElementById('tcClr');if(cl)cl.onclick=()=>{if(off)S.tco[l]={k:0,log:[]};else S.tc[l]=[];save();renderText()};
@@ -4530,7 +4546,7 @@ function fixItem(k){
  if(k.startsWith('L|')){const [,l,i,j]=k.split('|');const w=LEVELS[l]&&LEVELS[l].lv[+i]&&LEVELS[l].lv[+i].v[+j];return w?{l,t:w[0],r:w[1],m:ui()==='en'?w[3]:w[2]}:null}
  const it=keyItem(k);if(!it)return null;return {l:it.l,t:clean(it.p.t[it.l]),r:rom(it.p,it.l),m:mean(it.p)};
 }
-const fixBtn=()=>MISS.filter(fixItem).length?`<button class="btn pri fixgo" id="fixGo">🔁 ${t('fxGo',MISS.filter(fixItem).length)}</button>`:'';
+const fixBtn=()=>MISS.filter(fixItem).length?`<button class="btn pri fixgo" id="fixGo">${t('fxGo',MISS.filter(fixItem).length)}</button>`:'';
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#fixGo');if(!b)return;e.preventDefault();e.stopPropagation();closeOv();try{stopGame()}catch(x){}lesson=null;rv=null;lv=null;lc=null;startFix()},true);
 let fxr=null;
 function startFix(){
@@ -4542,7 +4558,7 @@ function drawFix(){
  view='fix';renderTabs();mateShow(true);
  if(!fxr.cur){const k=fxr.q[0],it=fixItem(k);const pool=fixPool(it.l).filter(x=>x!==it.t);const o=shuf([it.t,...shuf(pool).slice(0,3)]);fxr.cur={k,it,o,a:o.indexOf(it.t),res:null};setTimeout(()=>say(it.t,it.l),250)}
  const c=fxr.cur,it=c.it,left=fxr.q.length;
- app.innerHTML=`<div class="wrap play"><div class="ph"><h2>🔁 ${t('fxH')}</h2><span class="mut small">${t('fxLeft',left)}</span><button class="ib" id="quit" aria-label="${t('close')}">${IC.x}</button></div>
+ app.innerHTML=`<div class="wrap play"><div class="ph"><h2>${t('fxH')}</h2><span class="mut small">${t('fxLeft',left)}</span><button class="ib" id="quit" aria-label="${t('close')}">${IC.x}</button></div>
  <div class="prog">${Array.from({length:fxr.total},(_,k)=>`<i class="${k<fxr.done?'d':''}"></i>`).join('')}</div>
  <div class="card"><div class="tag">${t('fxQ')} · ${ln(it.l)}</div><div class="mean" style="font-size:26px">${esc(it.m)}</div><button class="btn soft" id="fxS">${IC.spk} ${t('lvHear')}</button>
  <div class="opts">${c.o.map((x,i)=>`<button class="opt ${c.res!=null&&i===c.a?'ok pop':''} ${c.res===i&&i!==c.a?'no shake':''}" data-fxr="${i}" ${c.res!=null?'disabled':''} lang="${LANG[it.l].code}">${esc(x)}</button>`).join('')}</div>
@@ -4654,9 +4670,9 @@ function renderTrip(){
  ${L.length>1?`<div class="row" style="margin-bottom:8px">${L.map(k=>`<button class="chip" data-trl="${k}" aria-pressed="${k===l}">${ln(k)} · ${esc(nm(JOURNEY[k][cityAt(k,tripOf(k).steps).i]))}</button>`).join('')}</div>`:''}
  <div class="tripw">${use3?`<div class="m3host" id="m3h"><div class="m3wait">${t('m3load')}</div></div>`:`<div><div class="p3d mapd"><div class="p3in">${I.svg}</div></div><p class="phint small mut">↔ ${ui()==='en'?'Swipe to explore the map':'Vuốt ngang để xem hết bản đồ'}</p></div>`}
  <aside class="tripc"><button class="pcard" id="pcard" aria-label="${ui()==='en'?'Enlarge postcard':'Phóng to bưu thiếp'}">${posterSVG(l,sel)}</button><div class="row" style="align-items:center;gap:10px;margin-top:8px"><h3 style="margin:0">${esc(nm(sc))}</h3>${lvN(sel)?`<span class="lvb">${esc(lvN(sel))}</span>`:''}</div>
-  <p style="margin:10px 0 6px">${esc(ui()==='en'?sc[6]:sc[5])}</p>
-  ${info?`<ul class="pul small" style="margin:0 0 8px">${info.f.map(x=>`<li>${esc(LT(x))}</li>`).join('')}</ul><button class="saycard" id="trSay"><span class="small mut">${t('trSay')}</span><b lang="${LANG[l].code}">${esc(info.s[0])}</b>${info.s[1]&&showRom(l)?`<span style="color:var(--coral)">${esc(info.s[1])}</span>`:''}<span class="small">${esc(ui()==='en'?info.s[3]:info.s[2])}</span>${IC.spk}</button>`:''}
-  ${sel<here.i?`<p class="small" style="color:var(--ok);font-weight:700">✓ ${t('trBeen')}${st?' · '+st.split('-').reverse().join('/'):''}</p>`:sel===here.i?`<p class="small" style="color:var(--coral);font-weight:700">📍 ${t('trHere')}</p>`:`<p class="small mut">🔒 ${t('trLocked2',esc(lvN(sel-1)||''))}</p>`}
+  ${use3&&M3X.on?'':`<p style="margin:10px 0 6px">${esc(ui()==='en'?sc[6]:sc[5])}</p>`}
+  ${info&&!(use3&&M3X.on)?`<ul class="pul small" style="margin:0 0 8px">${info.f.map(x=>`<li>${esc(LT(x))}</li>`).join('')}</ul><button class="saycard" id="trSay"><span class="small mut">${t('trSay')}</span><b lang="${LANG[l].code}">${esc(info.s[0])}</b>${info.s[1]&&showRom(l)?`<span style="color:var(--coral)">${esc(info.s[1])}</span>`:''}<span class="small">${esc(ui()==='en'?info.s[3]:info.s[2])}</span>${IC.spk}</button>`:''}
+  ${sel<here.i?`<p class="small" style="color:var(--ok);font-weight:700">✓ ${t('trBeen')}${st?' · '+st.split('-').reverse().join('/'):''}</p>`:sel===here.i?`<p class="small" style="color:var(--coral);font-weight:700">${t('trHere')}</p>`:`<p class="small mut">${t('trLocked2',esc(lvN(sel-1)||''))}</p>`}
   <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
   ${here.i<C.length-1?`<b>${t('trNext',esc(nm(nx)))}</b><div class="tcb" style="margin:8px 0"><i style="width:${Math.round(here.f/.95*100)}%"></i></div>
    ${here.ready?`<p class="small" style="color:var(--coral);font-weight:700">${t('trReady',esc(nm(nx)))}</p><button class="btn pri fixgo" id="trLand">🛬 ${t('trLand',esc(lvN(here.i)))}</button>`:`<p class="small mut">${t('trNeed2',here.need,esc(lvN(here.i)))}</p><button class="btn pri" id="trGo">${t('trPlay')}</button>`}`:`<b>${t('trEnd')}</b>`}
@@ -5074,20 +5090,20 @@ function m3Build(T,o){
   tb.scale.setScalar(3.4);
   const ring=new T.Mesh(new T.RingGeometry(.46,.6,28),new T.MeshBasicMaterial({color:0xffc84a,transparent:true,opacity:.85,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.03;trav.add(ring)}
  sc.add(trav);let trip=null,glide=false,TU=null;
- const spot=u=>{const [x,z]=road(Math.max(0,Math.min(N-1,u)));return [x-RC*1.2,z+RC*.95]};
+ const spot=u=>{const [x,z]=road(Math.max(0,Math.min(N-1,u)));return [x-RC*1.55,z+RC*.95]};
  const xui=document.createElement('div');xui.className='m3x';
  xui.innerHTML=`<div class="m3xr"><button class="m3b" data-x="-1" aria-label="previous">‹</button><div class="m3xt"><b></b><small></small></div><button class="m3b" data-x="1" aria-label="next">›</button></div><p></p><div class="m3xa"><button data-a="more"></button><button data-a="say"></button></div>`;let fi=0,fsel=-1;
  const xt=document.createElement('button');xt.className='m3mode';el.append(xt,xui);
  function modeText(){const en=uiL==='en',c=C[st.sel];el.classList.toggle('xp',M3X.on);
-  xt.textContent=M3X.on?(en?'🗺️ Whole island':'🗺️ Xem toàn đảo'):(en?'🚶 Go exploring':'🚶 Đi khám phá');
+  xt.textContent=M3X.on?(en?'Whole island':'Xem toàn đảo'):(en?'Go exploring':'Đi khám phá');
   xui.querySelector('b').textContent=(en?c[1]:c[0])+' · '+(st.sel+1)+'/'+N;
-  xui.querySelector('small').textContent=trip?(en?'🚶 Walking there…':'🚶 Đang đi bộ tới…'):st.sel===st.here.i?(en?'📍 You are here':'📍 Bạn đang ở đây'):(en?'👀 Sightseeing':'👀 Đang tham quan');
+  xui.querySelector('small').textContent=trip?(en?'Walking there…':'Đang đi bộ tới…'):st.sel===st.here.i?(en?'You are here':'Bạn đang ở đây'):(en?'Sightseeing':'Đang tham quan');
   if(fsel!==st.sel){fsel=st.sel;fi=0}
   const info=JINFO[l]&&JINFO[l][st.sel],F=[en?c[6]:c[5]].concat(info?info.f.map(x=>x[en?1:0]):[]);
   xui.querySelector('p').textContent=F[fi%F.length];
   const bm=xui.querySelector('[data-a=more]'),bs=xui.querySelector('[data-a=say]');
-  bm.textContent=(en?'🔍 Discover ':'🔍 Khám phá ')+(fi%F.length+1)+'/'+F.length;bm.onclick=()=>{fi++;modeText()};
-  bs.hidden=!info;if(info){bs.textContent='🔊 '+info.s[0];bs.lang=LANG[l].code;bs.title=info.s[en?3:2];bs.onclick=()=>{say(info.s[0],l);toast(info.s[0]+' · '+info.s[en?3:2])}}
+  bm.textContent=(en?'Discover ':'Khám phá ')+(fi%F.length+1)+'/'+F.length;bm.onclick=()=>{fi++;modeText()};
+  bs.hidden=!info;if(info){bs.innerHTML=IC.spk+' '+esc(info.s[0]);bs.lang=LANG[l].code;bs.title=info.s[en?3:2];bs.onclick=()=>{say(info.s[0],l);toast(info.s[0]+' · '+info.s[en?3:2])}}
   xui.querySelector('[data-x="-1"]').disabled=st.sel<=0;xui.querySelector('[data-x="1"]').disabled=st.sel>=N-1}
  function enter(on){M3X.on=on;glide=on;focus=null;th=0;if(on){phi=1.04}else{phi=PHI0;dist=dist0;tg.copy(TG0)}modeText();inter=performance.now();wake()}
  const show=()=>setTimeout(()=>el.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}),60);
@@ -5488,7 +5504,7 @@ function drawVideo(soft){
  const pop=vd.pop!=null&&ln[1][vd.pop]?(()=>{const x=ln[1][vd.pop],saved=(S.mine||[]).some(m=>m.l===l&&m.t===x[0]);return `<div class="vpop"><b lang="${LANG[l].code}" style="font-size:28px">${esc(x[0])}</b> <span style="color:var(--coral);font-weight:600">${esc(x[1])}</span><div>${esc(ui()==='en'?x[3]:x[2])}</div><div class="row" style="gap:6px;margin-top:6px"><button class="mini" id="vpS">${IC.spk} ${t('lvHear')}</button>${hasHan(x[0])?`<button class="mini" id="vpW">✍️ ${t('hwH')}</button>`:''}<button class="mini" id="vpA" ${saved?'disabled':''}>${saved?'✓ '+t('vdSaved'):'+ '+t('vdSave')}</button><button class="mini" id="vpX">${t('close')}</button></div></div>`})():'';
  const body=`<div class="vscr"><div id="vsHost"></div><div class="vname">${esc(nm(e.castN[who]))}</div><div class="vbar"><i style="width:${Math.round((vd.i+(vd.talk?.5:1))/e.lines.length*100)}%"></i></div></div>
   <div class="vsubw">${sub}${pop}</div>
-  <div class="vctl"><button class="ib" id="vPrev" aria-label="prev">⏮</button><button class="btn pri" id="vPlay">${vd.play?'⏸ '+t('vdPause'):'▶ '+t('vdPlay')}</button><button class="ib" id="vNext" aria-label="next">⏭</button><button class="btn soft" id="vRep">🔁 ${t('vdRep')}</button>
+  <div class="vctl"><button class="ib" id="vPrev" aria-label="prev">⏮</button><button class="btn pri" id="vPlay">${vd.play?'⏸ '+t('vdPause'):'▶ '+t('vdPlay')}</button><button class="ib" id="vNext" aria-label="next">⏭</button><button class="btn soft" id="vRep">${t('vdRep')}</button>
    <span class="row" style="gap:4px">${[.6,.8,1].map(r=>`<button class="chip" data-vr="${r}" aria-pressed="${vd.rate===r}" style="min-height:36px;padding:4px 10px">${r}×</button>`).join('')}</span>
    ${romBtn(l)}<button class="romq" id="vTr" aria-pressed="${vd.tr}">${t('vdTr')} ${vd.tr?'✓':'✕'}</button><button class="romq" id="vSh" aria-pressed="${vd.shadow}">${t('vdShadow')} ${vd.shadow?'✓':'✕'}</button></div>
   <div class="vlist">${e.lines.map((x,k)=>`<button class="vli ${k===vd.i?'cur':''}" data-vl="${k}"><span class="small mut">${esc(nm(e.castN[x[0]]))}</span><span lang="${LANG[l].code}">${esc(vText(x))}</span>${py?`<span class="small" style="color:var(--coral)">${esc(linePy(x))}</span>`:''}${vd.tr?`<span class="small mut">${esc(ui()==='en'?x[3]:x[2])}</span>`:''}</button>`).join('')}</div>`;
@@ -5576,7 +5592,7 @@ async function renderGroup(){
    <div class="row" style="margin-top:12px"><button class="btn soft" id="gSync">${t('grSync')}</button><button class="btn soft" id="gLeave">${t('grLeave')}</button></div>`;
   setTimeout(()=>{const h=app.querySelector('.setsec h3');if(h)h.textContent=(gState.group&&gState.group.name)||t('grH');app.querySelectorAll('.grm .grinfo>b').forEach((b,i)=>{const m=ms[i];b.textContent=String(m.nick||(ps[m.id]&&ps[m.id].name)||t('grSomeone'))})},0);
  }
- app.innerHTML=`<div class="wrap play enter" style="max-width:900px"><div class="ph"><h2>👥 ${t('grH')}</h2></div><p class="mut" style="margin-top:-8px">${t('grD',GMAX)}</p>${body}<p class="small mut" style="margin-top:14px">${t('grPriv')}</p></div>`;
+ app.innerHTML=`<div class="wrap play enter" style="max-width:900px"><div class="ph"><h2>${t('grH')}</h2></div><p class="mut" style="margin-top:-8px">${t('grD',GMAX)}</p>${body}<p class="small mut" style="margin-top:14px">${t('grPriv')}</p></div>`;
  const g2=id=>document.getElementById(id);
  if(g2('gMake'))g2('gMake').onclick=async()=>{const name=g2('gName').value.trim().slice(0,40)||t('grDefName',P().name||'');const code=gCode();try{await GDB.doc('groups/'+code).set({name,by:GME,at:Date.now()});S.grp={code,share:true};save();gState={loading:true,members:[],group:{name},err:''};await gPush(true);gListen();sfx('win');confetti(80);renderGroup()}catch(e){gState.err=t('grErrW');renderGroup()}};
  if(g2('gJoinB'))g2('gJoinB').onclick=async()=>{const code=g2('gCodeIn').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){gState.err=t('grBadCode');return renderGroup()}
@@ -5941,7 +5957,7 @@ const apSay=(text,l,slow)=>say(clean(text),l,slow?.65:undefined);
 const apLangs=()=>P().langs.filter(l=>FLIGHT.SUB[l]);
 function apLangChips(cur,on){const L=apLangs();if(L.length<2)return '';return `<div class="row" style="margin:0 0 12px">${L.map(l=>`<button class="chip" data-apl="${l}" aria-pressed="${l===cur}">${ln(l)}</button>`).join('')}</div>`}
 function apBindLang(fn){app.querySelectorAll('[data-apl]').forEach(b=>b.onclick=()=>{APS.l=b.dataset.apl;fn()})}
-const apRomBtn=l=>`<button class="romq" data-romt="${l}" aria-pressed="${showRom(l)}">${romName(l)} ${showRom(l)?'✓':'✕'}</button>`;
+const apRomBtn=l=>romBtn(l);
 function apStars(n,max=3){return `<span class="apstars" aria-label="${n}/${max}">${Array.from({length:max},(_,i)=>`<i class="${i<n?'on':''}">★</i>`).join('')}</span>`}
 function apGain(l,n){if(n>0){travel(l,n);S.xp+=n*5;markActive();(S.quest||(S.quest={})).game=1;save()}}
 let APS={l:null};
@@ -6263,7 +6279,7 @@ function renderGram(){view='gram';renderTabs();mateShow(false);const l=gL();gs.l
  app.innerHTML=`<div class="wrap play enter" style="max-width:1150px"><div class="ph"><h2>${t('gH')}</h2>${GR_ROM.includes(l)?apRomBtn(l):''}</div><p class="mut" style="margin-top:-6px">${t('gD')}</p>
   <div class="row vrow">${Object.keys(GRAM).sort((a,b)=>P().langs.includes(b)-P().langs.includes(a)).map(k=>`<button class="chip" data-gk="${k}" aria-pressed="${k===l}">${ln(k)}</button>`).join('')}</div>
   <div class="gtop"><div class="gseg">${[['map','gMap'],['topic','gTopic']].map(([k,x])=>`<button data-gm="${k}" aria-pressed="${gs.mode===k}">${t(x)}</button>`).join('')}</div><div class="gseg"><button aria-pressed="true">${t('gLevel')} · ${t('gLessons',n)}</button></div></div>
-  <button class="gplace" id="gPl"><b>🧭 ${t('gPlace')}</b><span>${t('gPlaceD')}</span>${pr?`<small>${t('gStartAt',pr.rec+1)}</small>`:''}</button>
+  <button class="gplace" id="gPl"><b>${t('gPlace')}</b><span>${t('gPlaceD')}</span>${pr?`<small>${t('gStartAt',pr.rec+1)}</small>`:''}</button>
   ${body}</div>`;
  const gc=document.getElementById('gContinue');if(gc)gc.onclick=()=>gOpen(next);
  app.querySelectorAll('[data-gu]').forEach(b=>b.onclick=()=>isOpenUnit(C,l,u,+b.dataset.gu,gSt,next));
