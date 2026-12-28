@@ -6,14 +6,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hộ Chiếu"><meta name="theme-color" content="#ffffff"><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 <title>Hộ Chiếu Ngôn Ngữ</title>
 <meta name="claude:search" content="Ứng dụng học tiếng Hàn, Trung, Nhật, Anh, Tây Ban Nha, Pháp và tiếng Việt theo kiểu chuyến du lịch, giao diện tiếng Việt hoặc tiếng Anh, có nhân vật đồng hành. Học từ theo chủ đề như giới thiệu bản thân, nghề nghiệp, gọi món, trà sữa, siêu thị, hỏi đường và từ vựng tiếng Anh B1 đến C2 về kinh tế, chính trị, sức khỏe; có phiên âm, đường cong thanh điệu, luyện nói và chấm phát âm, văn hoá và ngữ pháp câu hỏi. Luyện nghe, nói, đọc hiểu, viết đoạn văn được sửa lỗi, học 12 thì tiếng Anh, tự tạo lời giới thiệu bản thân, trợ lý ảo là nhân vật đồng hành, nhập vai nghề nghiệp, bếp ngôn ngữ nấu trà sữa bằng câu, sổ tay ôn tập ngắt quãng và nhật ký học; trò chơi bắn bóng bay, flashcard, xếp câu; cài đặt ngôn ngữ, trình độ, màu giao diện, giọng nam nữ, học offline, đồng hồ tập trung nhắc giải lao.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday learning, warm and calm, a travel companion not a classroom
    IDEA a boarding pass and passport: the goal day is the departure, each topic earns a stamp
    PICTURE the boarding pass with days left; in lessons the big word card with tone curves; in games the sky
    COLOUR white or deep plum night, ticket coral leads, plum supports, sunshine yellow marks wins
-   TYPE Be Vietnam Pro 800 display + Be Vietnam Pro text (full Vietnamese support)
+   TYPE Pacifico display + Mali text, both bundled (full Vietnamese support)
    LAYOUT header + section tabs; pass left, buddy right; next lesson band; topics; games. Phone: one column, tabs at bottom */
 body{--onacc:#fff;--mode:light;--bg:#ffffff;--ink:#1d1626;--mut:#655d72;--card:#f7f3fb;--line:#e5ddee;--coral:#e8483a;--plumbg:#3b2560;--ok:#127a52;--bad:#c4322a;--sky1:#bfe3ff;--sky2:#fff1e0;--sun:#ffc93c;--plum2:#7a4fd0;color-scheme:light}
 @media (prefers-color-scheme:dark){body:not(.th-light){--mode:dark;--bg:#16111d;--ink:#f4effa;--mut:#b0a6bf;--card:#211a2b;--line:#3a2f4a;--coral:#ff6f5e;--plumbg:#2c2040;--ok:#5fd6a2;--bad:#ff8378;--sky1:#1b1640;--sky2:#4a2e6e;--plum2:#cdb8ff;color-scheme:dark}}
@@ -661,8 +659,8 @@ html.fclassic .apl b,html.fclassic .ntw b{font-family:var(--fb)}
 .gi .exr b{font-size:20px}
 .gi .exr span{color:var(--coral);font-weight:600}
 .gi .exr small{display:block;color:var(--mut);font-size:13px}
-.ctab{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px 14px;align-items:baseline}
-.ctab b{font-size:20px}
+.ctab{display:grid;grid-template-columns:fit-content(36%) fit-content(36%) minmax(0,1fr);gap:6px 14px;align-items:baseline}@media(max-width:700px){.ctab{gap:4px 10px}.ctab>*{min-width:0;overflow-wrap:anywhere}}
+.ctab b{font-size:20px;overflow-wrap:anywhere}
 .ctab span{color:var(--coral);font-weight:600}
 .flag{height:10px;border-radius:5px;display:flex;overflow:hidden;width:120px;border:1px solid var(--line)}
 .flag i{flex:1}
@@ -697,6 +695,11 @@ body.arfull{overflow:hidden}body.arfull .ov{z-index:50}body.arfull #fx{z-index:5
 .rpad{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;padding:10px 14px 14px;width:100%;max-width:520px;margin:0 auto}.rpad button{font:inherit;font-weight:700;font-size:22px;color:inherit;height:58px;border-radius:18px;border:2px solid var(--line);background:var(--card);touch-action:none}.rpad button:active{background:var(--coral);color:#fff}
 .runlist{display:grid;gap:6px;width:100%}.runlist button{font:inherit;color:inherit;display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 12px;text-align:left}.runlist span{flex:1;opacity:.75}.runlist svg{width:18px;height:18px}
 .arch{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 8px}.arlb{display:block;font-size:13px;opacity:.7;margin-top:6px}.arwho{display:flex;gap:6px;justify-content:center;margin:4px 0 8px}.arwho button{width:56px;height:56px;padding:3px;border-radius:16px;border:2px solid var(--line);background:color-mix(in srgb,var(--coral) 12%,var(--bg));cursor:pointer}.arwho button[aria-pressed=true]{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral)}.arwho svg{width:100%;height:100%}.dend.both .dcard{transform:none}.arch .chip{min-height:40px;padding:6px 12px;font-size:14px}.ovb .arstick{position:sticky;bottom:-24px;background:var(--bg);padding:10px 0 12px;margin-bottom:-12px;z-index:2}.arhero{width:80px;height:80px;margin:0 auto}.arhero svg{width:100%;height:100%}
+/* smallest phones */
+h1,h2{text-wrap:balance}
+@media(max-width:360px){.route{gap:8px}.route b{font-size:21px}.route .pl{min-width:40px}.tabs button{font-size:9.3px;padding-inline:0;white-space:nowrap;letter-spacing:-.03em;min-width:0}}
+@media(max-width:400px){.tabs button{white-space:nowrap;padding-inline:0;letter-spacing:-.02em;min-width:0}}
+@media(min-width:361px) and (max-width:400px){.tabs button{font-size:10.5px}}
 /* writing pads: one centred column on a phone */
 @media(max-width:700px){.hwrap,.padw{display:flex;flex-direction:column;align-items:center}.hwrap>.hwr,.padw>.padside{width:100%}.hwrap .row,.padw .row{justify-content:center}.hwr .fld,.padside .fld{margin-inline:auto}.padside{display:flex;flex-direction:column;align-items:center;gap:8px}.padw canvas{margin-inline:auto}.sstrip{justify-content:center}}
 /* computer layout */
@@ -721,7 +724,7 @@ body.arfull{overflow:hidden}body.arfull .ov{z-index:50}body.arfull #fx{z-index:5
 }
 @media(max-width:620px){#mate{pointer-events:none}#mateTxt{font-size:13px;max-width:190px;padding:7px 10px}}
 :lang(ko){word-break:keep-all;overflow-wrap:anywhere}
-@media(max-width:620px){.fig{height:max(320px,calc(100svh - 420px));min-height:0}.ph{flex-wrap:nowrap}.ph h2{flex:1;min-width:0;font-size:22px}.ph .romq,.ph>.mut{flex:none;margin-left:0}}
+@media(max-width:620px){.fig{height:max(320px,calc(100svh - 420px));min-height:0}.ph{flex-wrap:nowrap}.ph h2{flex:1;min-width:0;font-size:22px}.ph .romq,.ph>.mut{flex:none;margin-left:0}.ph>div{min-width:0}.ph h2{overflow-wrap:anywhere}.ph>.ib{flex:none}}
 </style>
 
 <script>/**
@@ -3706,15 +3709,25 @@ function offMsg(m){const el=document.getElementById('offMsg');if(el)el.textConte
 /* ================= offline & backup ================= */
 let DL=null;(async()=>{try{if(window.claude&&window.claude.use)DL=await window.claude.use('downloads')}catch(e){}})();
 async function saveFile(name,text,type){
+ /* iPhone/iPad, above all from the Home Screen: the share sheet ("Save to Files") is the dependable way out */
+ if(!DL&&(/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))&&navigator.canShare){
+  try{const f=new File([text],name,{type:type||'text/plain'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return true}}catch(e){if(e&&e.name==='AbortError')return true}}
  if(!DL){try{const u=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return !window.claude}catch(e){return false}}
  try{await DL.save({filename:name,data:new Blob([text],{type:type||'text/plain'})});return true}catch(e){try{await DL.save({filename:name,data:text});return true}catch(e2){return false}}
 }
+/* one self-contained file: works from the web copy (already bundled) and from the multi-file one */
 async function dlOffline(){
  offMsg('…');
  try{
-  const [h,d]=await Promise.all([fetch('index.html').then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('data.js').then(r=>{if(!r.ok)throw 0;return r.text()})]);
-  let out=h.replace('<script src="data.js"><\/script>','<script>'+d.replace(/<\/script/gi,'<\\/script')+'<\/script>');
-  out=out.replace('<script>\n{\n/* ================= i18n','<script>window.__HC_INIT='+JSON.stringify(S).replace(/</g,'\\u003c')+';<\/script>\n<script>\n{\n/* ================= i18n');
+  const get=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r});
+  const txt=u=>get(u).then(r=>r.text()),tag=x=>'<scr'+'ipt>'+x.replace(/<\/script/gi,'<\\/script')+'<\/scr'+'ipt>';
+  let out=await txt('index.html');
+  const split='<scr'+'ipt src="data.js"><\/scr'+'ipt>';
+  if(out.includes(split)){const libs=await Promise.all(['hw.js','py.js','three.js','data.js'].map(txt));
+   const stk=await txt('strokes.json');out=out.replace(split,()=>tag('window.__STK='+stk)+libs.map(tag).join(''));
+   for(const f of [...new Set(out.match(/url\(fonts\/[^)]+\.woff2\)/g)||[])]){const b=await get(f.slice(4,-1)).then(r=>r.blob());const u=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)});out=out.split(f).join('url('+u+')')}}
+  else if(!out.includes('<scr'+'ipt>window.__STK=')){const stk=await txt('strokes.json');out=out.replace('<scr'+'ipt>',()=>tag('window.__STK='+stk)+'<scr'+'ipt>')}
+  out=out.replace('<script>\n{\n/* ================= i18n',()=>tag('window.__HC_INIT='+JSON.stringify(S).replace(/</g,'\\u003c'))+'\n<script>\n{\n/* ================= i18n');
   const ok=await saveFile('Ho-Chieu-Ngon-Ngu-offline.html',out,'text/html');offMsg(ok?t('dlOk'):t('dlNo'));
  }catch(e){offMsg(t('dlNo'))}
 }
@@ -4675,26 +4688,26 @@ function strokeStrip(data,size){
 
 /* full writing practice for Chinese: preview, stroke order, write with correction */
 function hwPad(box,chars){
- let ci=0,w=null,mode='look',miss=0,ok=0,outline=true,tok=0;
+ let ci=0,w=null,mode='look',miss=0,ok=0,outline=true,tok=0,demo=0;
  box.innerHTML=`<div class="hwrap"><div class="hwl"><div id="hwT" class="hwt"></div><div class="row" style="justify-content:center;gap:6px"><button class="ib" id="hwPrev" aria-label="prev">‹</button><b id="hwCh" style="font-size:34px;min-width:60px;text-align:center" lang="zh-CN"></b><button class="ib" id="hwNext" aria-label="next">›</button></div></div>
  <div class="hwr"><div class="row" style="gap:6px"><button class="btn soft" id="hwLook">▶ ${t('hwLook')}</button><button class="btn soft" id="hwStep">${t('hwStep')}</button><button class="btn pri" id="hwQuiz">✍️ ${t('hwQuiz')}</button></div>
   <div class="row" style="gap:6px"><button class="btn soft" id="hwOut">${t('padGuide')}</button><button class="btn soft" id="hwSay">${IC.spk} ${t('lvHear')}</button><input class="fld" id="hwIn" maxlength="2" placeholder="${esc(t('padOwn'))}" lang="zh-CN" style="max-width:170px"></div>
   <div id="hwMsg" class="note" style="margin:0">${t('hwIntro')}</div><div id="hwStrip"></div></div></div>`;
  const g=id=>box.querySelector('#'+id),msg=h=>{g('hwMsg').innerHTML=h};
- const make=()=>{const my=++tok;const ch=chars[ci];g('hwCh').textContent=ch;g('hwT').innerHTML='';g('hwStrip').innerHTML='';miss=0;ok=0;mode='look';
+ const make=()=>{const my=++tok;const ch=chars[ci];if(w){try{w.cancelQuiz()}catch(e){}w=null}g('hwCh').textContent=ch;g('hwT').innerHTML='';g('hwStrip').innerHTML='';miss=0;ok=0;mode='look';
   g('hwT').innerHTML=`<span class="small mut">${ui()==='en'?'Loading…':'Đang tải chữ mẫu…'}</span>`;
   loadHW().then(HW=>{if(my!==tok)return;g('hwT').innerHTML='';const sz=Math.max(200,Math.min(260,box.clientWidth-40));
    w=HW.create(g('hwT'),ch,{width:sz,height:sz,padding:12,showOutline:outline,strokeColor:rcol('--ink'),outlineColor:rcol('--line'),radicalColor:rcol('--coral'),highlightColor:rcol('--coral'),drawingColor:rcol('--ink'),drawingWidth:22,strokeAnimationSpeed:.8,delayBetweenStrokes:450,showHintAfterMisses:2,charDataLoader:(c,onLoad,onErr)=>strokeData(c).then(d=>{if(my===tok){g('hwStrip').innerHTML=strokeStrip(d,54);onLoad(d)}}).catch(()=>{if(my===tok)msg(t('hwNoData',esc(c)));onErr()})});
   }).catch(()=>msg(t('hwNoLib')));
  };
- const quiz=()=>{if(!w)return;mode='quiz';miss=0;ok=0;msg(t('hwQuizGo'));w.quiz({leniency:1.1,
+ const quiz=()=>{if(!w)return;demo++;mode='quiz';miss=0;ok=0;msg(t('hwQuizGo'));w.quiz({leniency:1.1,
   onMistake:s=>{miss++;sfx('no');msg(s.mistakesOnStroke>=2?t('hwHint',s.strokeNum+1):t('hwWrong',s.strokeNum+1))},
   onCorrectStroke:s=>{ok++;sfx('pop');msg(t('hwRight',s.strokeNum+1,s.strokesRemaining))},
   onComplete:s=>{const n=w._character?w._character.strokes.length:ok;sfx('win');if(!s.totalMistakes)confetti(60);msg(`<b>${s.totalMistakes?t('hwDoneM',s.totalMistakes):t('hwDoneP')}</b> ${t('hwDoneD')}`)}})};
  const go=d=>{ci=(ci+d+chars.length)%chars.length;make()};
  g('hwPrev').onclick=()=>go(-1);g('hwNext').onclick=()=>go(1);
- g('hwLook').onclick=()=>{if(!w)return;w.cancelQuiz&&w.cancelQuiz();w.showCharacter();msg(t('hwLookD'));w.animateCharacter()};
- g('hwStep').onclick=async()=>{if(!w)return;w.cancelQuiz&&w.cancelQuiz();const d=await strokeData(chars[ci]).catch(()=>null);if(!d)return;w.hideCharacter();msg(t('hwStepD'));for(let i=0;i<d.strokes.length;i++){const my=tok;await new Promise(r=>w.animateStroke(i,{onComplete:r}));if(my!==tok)return;await new Promise(r=>setTimeout(r,500))}};
+ g('hwLook').onclick=()=>{if(!w)return;demo++;w.cancelQuiz&&w.cancelQuiz();w.showCharacter();msg(t('hwLookD'));w.animateCharacter()};
+ g('hwStep').onclick=async()=>{if(!w)return;const my=++demo,hw=w,ch=tok;w.cancelQuiz&&w.cancelQuiz();const d=await strokeData(chars[ci]).catch(()=>null);if(!d||my!==demo||ch!==tok)return;w.hideCharacter();msg(t('hwStepD'));for(let i=0;i<d.strokes.length;i++){if(my!==demo||ch!==tok)return;await new Promise(r=>hw.animateStroke(i,{onComplete:r}));if(my!==demo||ch!==tok)return;await new Promise(r=>setTimeout(r,500))}};
  g('hwQuiz').onclick=quiz;
  g('hwOut').onclick=()=>{outline=!outline;if(w){outline?w.showOutline():w.hideOutline()}};
  g('hwSay').onclick=()=>say(chars[ci],'zh');
