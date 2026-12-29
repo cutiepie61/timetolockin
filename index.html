@@ -205,8 +205,8 @@ body.th-dark{--sea:#1d3550;--land:#3a3550;--land2:#4a4060;--landE:#5d5478}
 .tripmap .city{cursor:pointer;transition:transform .2s}.tripmap .city:hover circle:first-child,.tripmap .city.sel circle:first-child{stroke:var(--coral);stroke-width:6}
 .tripmap .ctx{font:700 20px var(--font,system-ui);fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px}.tripmap .ctl{font:700 14px system-ui;fill:var(--coral);paint-order:stroke;stroke:var(--card);stroke-width:4px}
 .tripmap .bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
-.pcard{display:block;width:100%;padding:0;border:0;background:none;cursor:default}.phint{display:none}
-@media(max-width:820px){.pcard{float:right;width:104px;margin:0 0 8px 12px;cursor:zoom-in}.pcard .poster{border-radius:10px}.tripc h3{font-size:22px}.tripc>.saycard,.tripc>hr{clear:both}}
+.hbx{display:block;width:100%;padding:0;border:0;background:none;cursor:default}.phint{display:none}
+@media(max-width:820px){.hbx{float:right;width:104px;margin:0 0 8px 12px;cursor:zoom-in}.hbx .poster{border-radius:10px}.tripc h3{font-size:22px}.tripc>.saycard,.tripc>hr{clear:both}}
 @media(max-width:620px){.mapd .p3in{overflow-x:auto;overflow-y:hidden;transform:none;border-radius:22px;overscroll-behavior-x:contain;scrollbar-width:none}.mapd .tripmap{width:auto;max-width:none;height:min(62vh,540px);max-height:none;filter:none;margin:0 auto}.trd{display:none}.phint{display:block;text-align:center;margin:6px 0 0}}
 .tripc{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px}
 .fixgo{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--coral) 25%,transparent)}}
@@ -725,6 +725,49 @@ h1,h2{text-wrap:balance}
 @media(max-width:620px){#mate{pointer-events:none}#mateTxt{font-size:13px;max-width:190px;padding:7px 10px}}
 :lang(ko){word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:620px){.fig{height:max(320px,calc(100svh - 420px));min-height:0}.ph{flex-wrap:nowrap}.ph h2{flex:1;min-width:0;font-size:22px}.ph .romq,.ph>.mut{flex:none;margin-left:0}.ph>div{min-width:0}.ph h2{overflow-wrap:anywhere}.ph>.ib{flex:none}}
+
+/* four-tab bar, practice cards, mock test */
+.tabs{justify-content:center}
+.tabs button[aria-current=page]{background:#9edc3f;color:#10261a;box-shadow:none}
+@media(max-width:700px){.tabs{gap:6px;align-items:center}
+ nav.tabs button{flex:1 1 0;flex-direction:row;justify-content:center;font-size:14px;letter-spacing:0;min-height:52px;gap:8px;white-space:nowrap}
+ .tabs button svg{width:24px;height:24px}
+ nav.tabs button span{display:none}nav.tabs button[aria-current=page]{flex:2.4 1 0;background:#9edc3f;color:#10261a}nav.tabs button[aria-current=page] span{display:inline}}
+.bigh{font-size:clamp(34px,9vw,48px);margin:14px 0 4px;line-height:1.15}
+.today2 .sec h3{margin:0 0 8px;font-size:22px}
+.qday{background:var(--card);border-radius:28px;padding:18px}
+.dqs{font-size:24px;line-height:1.45;margin:6px 0;overflow-wrap:anywhere}
+.dqo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dqb{border:3px solid var(--line);border-radius:20px;background:var(--bg);padding:8px 6px 14px;display:grid;justify-items:center;gap:6px;overflow-wrap:anywhere}
+.dqb small{justify-self:start;font-weight:800;color:var(--mut)}.dqb b{font-size:22px}
+.dqb.ok{border-color:#2f8f4e;background:color-mix(in srgb,#2f8f4e 18%,var(--bg))}.dqb.no{border-color:#c9392f}
+.rdc{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:0;border-radius:28px;padding:16px;background:#ffe0d0;color:#26150f}
+.rdc svg{width:30px;height:30px;flex:none}.rdc span{display:grid;gap:2px;flex:1;min-width:0}.rdc em{font-style:normal;font-size:30px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.wd{display:grid;justify-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--mut)}
+.wd i{width:100%;aspect-ratio:4/5;border-radius:14px;background:var(--card);display:grid;place-items:center;font-style:normal;border:3px solid transparent}
+.wd.on i{background:#9edc3f;color:#10261a}.wd.now i{border-color:var(--ink)}.wd.now{color:var(--ink)}
+.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h2{margin:0}.fold>summary::after{content:"▾";margin-left:auto;font-size:24px}.fold[open]>summary::after{content:"▴"}
+.masc{width:96px;height:132px;flex:none}
+.prgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:12px}
+@media(max-width:700px){.prgrid{grid-template-columns:1fr}}
+.prcard{text-align:left;position:relative;border-radius:30px;padding:20px 118px 18px 22px;min-height:154px;color:#14211c;overflow:hidden}
+.prcard .row{justify-content:flex-start}.prcard h3{margin:0;font-size:26px}.prcard p{margin:4px 0 12px}
+.prcard .masc{position:absolute;right:12px;bottom:-6px}
+.prcard.c1{background:#9fb4ff}.prcard.c2{background:#ff9a63}.prcard.c3{background:#a9e052}.prcard.c4{background:#ffcc45}.prcard.c5{background:#ffa8d6}.prcard.c6{background:#7fd8cd}
+.hubb{border:0;border-radius:999px;background:#fffaf0;color:#14211c;font-weight:800;padding:9px 16px;min-height:42px}
+.pick{display:grid;gap:12px;max-width:420px;margin:0 auto}
+.exh{background:#ffcc45;color:#14211c;border-radius:30px;padding:14px;text-align:center}.exh .bigh{margin:0 0 10px}.exh .masc{height:104px}
+.exl{display:grid;gap:12px}
+.exc{display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:26px;background:var(--card);padding:18px 20px}
+.exc span{flex:1;display:grid;gap:4px;min-width:0}.exc b{font-size:19px}.exc small{color:var(--mut)}
+.exc i{font-style:normal;width:48px;height:56px;border-radius:12px;border:3px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:22px;flex:none}
+.exbar+h3{margin:16px 0 10px}.today2 .sec h3,.bigh{text-align:left}.exh .bigh{text-align:center}.exbar{display:flex;align-items:center;gap:8px}.exbar .bar{flex:1}
+.opt.sel{box-shadow:inset 0 0 0 3px var(--coral)}
+.prcard h3,.prcard p{text-align:left}#tabs button[aria-current=page] span{font-size:15px}.card>.masc{margin:0 auto}
+.exrv{display:grid;text-align:left;background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:8px}
+.route .pl{margin-left:8px}
 </style>
 
 <script>/**
@@ -2644,7 +2687,7 @@ const learnedPool=()=>inScope().filter(p=>gLangs().some(l=>p.t[l]&&!skipL(p,l))&
 const unlearned=()=>inScope().filter(p=>gLangs().some(l=>p.t[l]&&!skipL(p,l))&&!fullyLearned(p)).map((p,i)=>({p,i,k:prio(p)})).sort((a,b)=>a.k-b.k||a.i-b.i).map(o=>o.p);
 function pick(arr,n){return arr.map(p=>({p,k:mk(p.id,Lf(p)[0])+Math.random()*2.5})).sort((a,b)=>a.k-b.k).slice(0,n).map(o=>o.p)}
 const topicStat=id=>{const ps=PH.filter(p=>p.s===id&&usable(p));return[ps.filter(fullyLearned).length,ps.length||1]};
-function markActive(){const x=td();if(S.last!==x){S.streak=(S.last===addDays(x,-1))?S.streak+1:1;S.last=x}}
+function markActive(){const x=td();(S.days||(S.days={}))[x]=1;if(S.last!==x){S.streak=(S.last===addDays(x,-1))?S.streak+1:1;S.last=x}}
 const buildSrc=(p,l)=>p.adv?p.ex:p.t[l];
 
 /* ================= audio ================= */
@@ -2725,9 +2768,11 @@ function applyUI(){
 function renderTabs(){
  const el=document.getElementById('tabs'),show=!!P()&&!!S.ui&&!['setup','uipick'].includes(view);
  el.classList.toggle('hide',!show);document.body.classList.toggle('hasnav',show);if(!show)return;
- const cur=view==='lesson'?'learn':(view==='game'||view==='read'||view==='compose')?'home':view==='tenses'?'cult':view==='me'||view==='kitchen'?'home':view==='review'?'words':view==='lvl'||view==='lvc'||view==='trip'||view==='passport'||['airport','fly','trolley','clock','cal','ftest'].includes(view)?'path':view==='fix'||view==='video'||view==='group'?'home':view==='books'||view==='lap'||view==='k214'||view==='notes'||view==='gram'||view==='glesson'||view==='gplace'?'cult':view==='script'?'cult':view==='text'?'ask':view;
- el.innerHTML=[['home','navHome',IC.home],['path','navPath',IC.route],['learn','navLearn',IC.book],['pron','navPron',IC.wave],['cult','navCult',IC.globe],['words','navWords',IC.list],['ask','navAsk',IC.chat]].map(([k,l,i])=>`<button data-nav="${k}" ${cur===k?'aria-current="page"':''}>${i}<span>${k==='ask'?(ui()==='en'?'Ask':'Hỏi đáp'):t(l)}</span></button>`).join('');
- el.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const k=b.dataset.nav;const go=()=>{if(k==='home')goHome();else if(k==='learn')startLesson();else{stopGame();lesson=null;view=k;rerender();window.scrollTo(0,0)}};if((game||lesson)&&k!==cur)return askQuit(go);go()});
+ const cur=['home','me','setup'].includes(view)?'home':view==='words'||view==='review'?'words':view==='exam'?'exam':'hub';
+ const chk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 3h6v3H9zM8.5 13.5l2.5 2.5 4.5-5"/></svg>';
+ const en=ui()==='en',items=[['home',en?'Home':'Trang chủ',IC.home],['hub',en?'Practice':'Luyện tập',IC.book],['exam',en?'Tests':'Thi thử',chk],['words',t('navWords'),IC.list]];
+ el.innerHTML=items.map(([k,l,i])=>`<button data-nav="${k}" aria-label="${l}" ${cur===k?'aria-current="page"':''}>${i}<span>${l}</span></button>`).join('');
+ el.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const k=b.dataset.nav;const run=()=>{if(k==='home')return goHome();if(k==='exam'&&EX&&EX.done)EX=null;if(view===k&&k==='exam'&&EX)return;go(k)};if(game||lesson)return askQuit(run);run()});
 }
 document.getElementById('setBtn').innerHTML=IC.gear;
 document.getElementById('themeBtn').onclick=()=>{S.theme=isDark()?'light':'dark';save();applyTheme();if(view==='setup')renderSetup()};
@@ -2745,6 +2790,9 @@ function rerender(){
  if(!P()||view==='setup')return renderSetup();
  mateShow(['lesson','game','pron'].includes(view));
  if(view==='home')return renderHome();
+ if(view==='hub')return renderHub();
+ if(view==='trans')return renderTrans();
+ if(view==='exam')return renderExam();
  if(view==='words')return renderWords();
  if(view==='pron')return renderPron();
  if(view==='cult')return renderCult();
@@ -2851,7 +2899,7 @@ function renderSetup(){
 }
 
 /* ================= home ================= */
-function renderHome(){
+function renderDash(){
  view='home';renderTabs();mateShow(false);
  const p=P(),left=Math.max(0,p.days-dayDiff(p.start,td())),dest=p.langs.map(city).slice(0,3).join(' · ')+(p.langs.length>3?' · +'+(p.langs.length-3):'');
  const goalSec=p.mins*60,pct=Math.min(100,Math.round(S.sec/goalSec*100)),q=S.quest||{},cf=2*Math.PI*38;
@@ -3383,6 +3431,183 @@ function startRun(){
  const ro=window.ResizeObserver?new ResizeObserver(()=>{if(!over)size()}):null;if(ro)ro.observe(cv);
  size();hud();msg(AT('Chạy nào!','Go!'));requestAnimationFrame(frame);
 }
+/* ================= hub: today, practice, mock test, translation ================= */
+const HB=(vi,en)=>ui()==='en'?en:vi;
+function seeded(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507)^Math.imul(h^h>>>13,3266489909);return((h>>>0)%100000)/100000}}
+const sshuf=(a,r)=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+function mascot(k,mood){return `<svg class="masc" viewBox="-70 -196 140 208" aria-hidden="true">${chibiSVG(k).replace('<g class="cfc" transform="translate(4,-48)"></g>',`<g class="cfc" transform="translate(4,-48)">${chFace(k,mood||'happy',false,false)}</g>`)}</svg>`}
+function hubLang(){const a=P().langs;return S.hubL&&a.includes(S.hubL)?S.hubL:a[0]}
+function phrasesOf(l,min){return PH.filter(p=>p.t[l]&&!p.adv&&tok(p.t[l],l).length>=(min||1))}
+const punct=s=>clean(s).replace(/[\s\p{P}]/gu,'').toLowerCase();
+function go(v){stopGame();lesson=null;view=v;save();rerender();window.scrollTo(0,0)}
+
+/* ---- today ---- */
+function dailyQ(){
+ const l=hubLang(),r=seeded('dq'+td()+l),pool=phrasesOf(l,3);if(pool.length<4)return null;
+ const p=pool[Math.floor(r()*pool.length)],tk=tok(p.t[l],l),real=w=>punct(w).length>0;
+ const idx=sshuf(tk.map((w,i)=>i).filter(i=>real(tk[i])),r)[0],ans=tk[idx].replace(/[\p{P}]+$/u,'');
+ const others=sshuf([...new Set(pool.flatMap(x=>tok(x.t[l],l)).map(w=>w.replace(/[\p{P}]+$/u,'')).filter(w=>real(w)&&punct(w)!==punct(ans)))],r).slice(0,2);
+ const join=(l==='zh'||l==='ja')?'':' ';
+ return {l,p,ans,opts:sshuf([ans,...others],r),text:tk.map((w,i)=>i===idx?'＿＿'+w.slice(ans.length):w).join(join)};
+}
+function todayHTML(){
+ const q=dailyQ(),done=S.dq&&S.dq.d===td()&&q&&S.dq.l===q.l?S.dq.pick:null;
+ const reads=READ.filter(x=>P().langs.includes(x.l)),rx=reads.length?reads[Math.floor(seeded('rd'+td())()*reads.length)]:null;
+ const now=new Date(),dow=(now.getDay()+6)%7,names=ui()==='en'?['Mo','Tu','We','Th','Fr','Sa','Su']:['T2','T3','T4','T5','T6','T7','CN'];
+ const week=names.map((n,i)=>{const d=addDays(td(),i-dow),on=(S.days||{})[d]||S.last===d;return `<div class="wd ${on?'on':''} ${i===dow?'now':''}"><i>${on?'✓':''}</i><span>${n}</span></div>`}).join('');
+ return `<div class="today2">
+ ${q?`<section class="sec qday"><h3>${HB('Câu hỏi hôm nay','Question of the day')}</h3>
+  <p class="dqs" lang="${LANG[q.l].code}">${esc(q.text)}</p><p class="mut">${esc(mean(q.p))}</p>
+  <div class="dqo">${q.opts.map((o,i)=>`<button class="dqb ${done!==null&&o===q.ans?'ok':''} ${done===i&&o!==q.ans?'no':''}" data-dq="${i}" lang="${LANG[q.l].code}" ${done!==null?'disabled':''}><small>${'ABC'[i]}</small><b>${esc(o)}</b></button>`).join('')}</div>
+  ${done!==null?`<p class="small" role="status"><b>${q.opts[done]===q.ans?HB('Đúng rồi!','Correct!'):HB('Đáp án: ','Answer: ')+esc(q.ans)}</b> · <span lang="${LANG[q.l].code}">${esc(clean(q.p.t[q.l]))}</span></p>`:''}</section>`:''}
+ ${rx?`<section class="sec"><h3>${HB('Bài đọc hôm nay','Today\'s reading')}</h3><button class="rdc" id="rdT" data-id="${rx.id}">${IC.book}<span><b>${esc(rx.title[ui()==='en'?1:0])}</b><small>${ln(rx.l)} · ${rx.lv}</small></span><em>›</em></button></section>`:''}
+ <section class="sec"><h3>${HB('Tuần này','This week')}</h3><div class="week">${week}</div><p class="mut small">${HB('Học xong một phần trong ngày, ô của ngày đó sẽ sáng lên.','Finish any activity and that day lights up.')}</p></section></div>`;
+}
+function renderHome(){
+ renderDash();
+ const w=app.querySelector('.wrap'),next=w.querySelector('.next'),hero=w.querySelector('.hero');
+ ['.skills','.games'].forEach(s=>{const e=w.querySelector(s);if(e)e.closest('section').remove()});
+ const hq=w.querySelector('.homeq');if(hq)hq.remove();
+ const h=document.createElement('h2');h.className='bigh';h.textContent=HB('Hôm nay','Today');
+ const box=document.createElement('div');box.innerHTML=todayHTML();
+ w.insertBefore(h,w.firstChild);if(next)h.after(next);(next||h).after(box.firstElementChild);
+ const st=w.querySelector('.stamps');if(st){const s=st.closest('section'),d=document.createElement('details');d.className='sec fold';d.open=!!S.topOpen;const sm=document.createElement('summary');sm.append(s.querySelector('h2'));d.append(sm,...s.childNodes);s.replaceWith(d);d.ontoggle=()=>{S.topOpen=d.open;save()}}
+ app.querySelectorAll('[data-dq]').forEach(b=>b.onclick=()=>{const q=dailyQ(),i=+b.dataset.dq,ok=q.opts[i]===q.ans;S.dq={d:td(),l:q.l,pick:i};if(ok){S.xp+=5;sfx('ok');markActive()}else sfx('no');save();const y=scrollY;renderHome();scrollTo(0,y)});
+ const r=document.getElementById('rdT');if(r)r.onclick=()=>{view='read';startRead(r.dataset.id)};
+}
+
+/* ---- practice hub ---- */
+function renderHub(){
+ renderDash();
+ const w=app.querySelector('.wrap'),games=w.querySelector('.games'),gs=games&&games.closest('section'),hq=w.querySelector('.homeq');
+ view='hub';renderTabs();
+ const n=dueKeys().length,sk=skills(),hear=canHear(),lp=learnedPool().length;
+ const C=[['c1',HB('Bài học','Lessons'),HB('Học từ và câu mới','New words and phrases'),'panda',[['go:lesson',HB('Vào học','Start')]]],
+  ['c2',HB('Dịch câu','Translate'),HB('Dịch xuôi và dịch ngược','Both directions'),'pup',[['go:trans',HB('Luyện dịch','Translate')]]],
+  ['c3',HB('Đọc','Reading'),HB('Đoạn văn kèm câu hỏi','Passages with questions'),'panda',[['read',t('aRead')]]],
+  ['c4',HB('Nghe','Listening'),HB('Nghe hội thoại, nghe rồi viết','Dialogues and dictation'),'pup',hear?[['listen',t('aListen')],['dict',t('aDict')]]:[]],
+  ['c5',HB('Nói','Speaking'),HB('Phát âm và giới thiệu bản thân','Pronunciation and self-introduction'),'panda',[['pron',t('aPron')],['me',t('aMe')]]],
+  ['c6',HB('Viết','Writing'),HB('Tập viết chữ và đoạn văn','Characters and paragraphs'),'pup',[['write',t('aWrite')],['compose',t('aCompose')]]],
+  ['c1',HB('Ngữ pháp','Grammar'),HB('Bài giảng và bài tập','Lessons and exercises'),'panda',[['go:cult',HB('Mở','Open')]].concat(P().langs.includes('en')?[['tense',t('aTense')]]:[])],
+  ['c2',HB('Flashcard','Flashcards'),HB('Lật thẻ ôn từ đã học','Flip through learned words'),'pup',[['go:flash',HB('Lật thẻ','Flip')]]],
+  ['c3',HB('Ôn lỗi sai','Mistakes'),n?HB(n+' mục đến hạn ôn',n+' items due'):HB('Chưa có gì đến hạn','Nothing due yet'),'panda',[['go:rev',HB('Ôn ngay','Review')]]],
+  ['c5',HB('Lộ trình','Roadmap'),HB('Các cấp độ và trợ lý hỏi đáp','Levels and the study buddy'),'pup',[['go:path',t('navPath')],['go:ask',HB('Hỏi đáp','Ask')]]]];
+ app.innerHTML=`<div class="wrap enter"><h2 class="bigh">${HB('Luyện tập','Practice')}</h2><div class="prgrid">${C.map(([c,h,d,m,a])=>`<div class="prcard ${c}"><h3>${h}</h3><p>${a.length?d:t('offL')}</p><div class="row">${a.map(([id,lab])=>`<button class="hubb" data-act="${id}">${lab}</button>`).join('')}</div>${mascot(m)}</div>`).join('')}</div></div>`;
+ const nw=app.querySelector('.wrap');
+ if(gs)nw.append(gs);
+ if(hq){const s=document.createElement('section');s.className='sec';s.innerHTML=`<h2>${HB('Khám phá','Explore')}</h2>`;s.append(hq);nw.append(s)}
+ bindSkills();
+ app.querySelectorAll('[data-act^="go:"]').forEach(b=>b.onclick=()=>{const k=b.dataset.act.slice(3);
+  if(k==='lesson')return startLesson();
+  if(k==='flash')return lp<4?needLearn(lp,4):startGame('flash');
+  if(k==='rev')return n?startReview():go('words');
+  if(k==='trans'){TL=null}go(k)});
+}
+
+/* ---- translation ---- */
+let TL=null;
+function tlStart(dir){
+ const l=hubLang(),all=phrasesOf(l,2),known=all.filter(p=>isLearned(p));
+ const items=shuf(known.length>=8?known:all).slice(0,8);
+ TL={l,dir,items,i:0,ok:0,seq:[],res:null,type:TL&&TL.type,txt:''};renderTrans();scrollTo(0,0);
+}
+function renderTrans(){
+ view='trans';renderTabs();mateShow(false);
+ const l=TL&&TL.dir?TL.l:hubLang(),head=`<div class="ph"><h2>${HB('Dịch câu','Translate')}</h2><button class="ib" id="tlX" aria-label="${t('close')}">✕</button></div>`;
+ if(!TL||!TL.dir){
+  app.innerHTML=`<div class="wrap play enter">${head}${langBar(l)}<div class="pick"><button class="btn pri" data-d="to">${HB('Sang '+ln(l),'Into '+ln(l))}</button><button class="btn" data-d="from">${HB('Từ '+ln(l)+' ra nghĩa','From '+ln(l))}</button></div></div>`;
+  app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>tlStart(b.dataset.d));bindLang(renderTrans);
+ }else if(TL.i>=TL.items.length){
+  app.innerHTML=`<div class="wrap play">${head}<div class="card">${mascot(TL.ok>=6?'panda':'pup')}<h3>${t('doneOk',TL.ok,TL.items.length)}</h3><button class="btn pri" id="tlA">${HB('Làm lượt mới','Another round')}</button></div></div>`;
+  document.getElementById('tlA').onclick=()=>tlStart(TL.dir);
+ }else{
+  const p=TL.items[TL.i],tx=p.t[TL.l],code=LANG[TL.l].code;
+  if(!p._k||p._tr!==TL){p._tr=TL;p._k=tok(tx,TL.l);p._o=shuf(p._k.map((_,i)=>i));p._m=shuf([p,...shuf(phrasesOf(TL.l,1).filter(x=>mean(x)!==mean(p))).slice(0,2)])}
+  const to=TL.dir==='to';
+  app.innerHTML=`<div class="wrap play">${head}<div class="prog">${TL.items.map((_,k)=>`<i class="${k<TL.i?'d':''}"></i>`).join('')}</div>
+  <div class="card" style="min-height:0"><p class="dqs" ${to?'':`lang="${code}"`}>${esc(to?mean(p):clean(tx))}</p>${!to&&canHear()?`<button class="btn soft" id="tlS">${IC.spk} ${t('apListen')}</button>`:''}</div>
+  ${to?`<div class="row" style="justify-content:center;margin:10px 0"><button class="chip" data-ty="0" aria-pressed="${!TL.type}">${HB('Ghép thẻ','Tiles')}</button><button class="chip" data-ty="1" aria-pressed="${!!TL.type}">${HB('Tự gõ','Type')}</button></div>
+   ${TL.type?`<textarea class="fld" id="tlI" rows="2" lang="${code}" ${TL.res?'disabled':''}>${esc(TL.txt)}</textarea>`:`<div class="ordbox">${TL.seq.map(k=>`<button class="ordt" data-un="${k}" lang="${code}" ${TL.res?'disabled':''}>${esc(p._k[k])}</button>`).join('')||'<span class="mut small">…</span>'}</div><div class="row" style="justify-content:center;margin-top:10px">${p._o.filter(k=>!TL.seq.includes(k)).map(k=>`<button class="tile ordt" data-tk="${k}" lang="${code}" ${TL.res?'disabled':''}>${esc(p._k[k])}</button>`).join('')}</div>`}`
+  :`<div class="opts">${p._m.map((o,j)=>`<button class="opt ${TL.res&&o===p?'ok':''} ${TL.res&&TL.res.pick===j&&o!==p?'no':''}" data-mm="${j}" ${TL.res?'disabled':''}>${esc(mean(o))}</button>`).join('')}</div>`}
+  ${TL.res?`<p class="apfb ${TL.res.ok?'ok':'no'}" role="status">${TL.res.ok?t('ckOk'):t('ckNo',esc(clean(tx)))}</p><div class="acts1"><button class="btn pri" id="tlN">${t('next')}</button></div>`:to?`<div class="acts1"><button class="btn pri" id="tlC">${t('ftCheck')}</button></div>`:''}</div>`;
+  const judge=(ok,pick)=>{TL.res={ok,pick};if(ok){TL.ok++;S.xp+=5;sfx('ok');markActive()}else sfx('no');save();renderTrans()};
+  const sp=document.getElementById('tlS');if(sp)sp.onclick=()=>say(clean(tx),TL.l);
+  app.querySelectorAll('[data-ty]').forEach(b=>b.onclick=()=>{if(TL.res)return;TL.type=+b.dataset.ty;TL.seq=[];TL.txt='';renderTrans()});
+  app.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{TL.seq.push(+b.dataset.tk);sfx('tap');renderTrans()});
+  app.querySelectorAll('[data-un]').forEach(b=>b.onclick=()=>{TL.seq=TL.seq.filter(k=>k!==+b.dataset.un);renderTrans()});
+  const inp=document.getElementById('tlI');if(inp)inp.oninput=()=>TL.txt=inp.value;
+  const c=document.getElementById('tlC');if(c)c.onclick=()=>{const got=TL.type?TL.txt:TL.seq.map(k=>p._k[k]).join('');if(!punct(got))return toast(HB('Bạn chưa trả lời.','No answer yet.'));judge(punct(got)===punct(tx))};
+  app.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>judge(p._m[+b.dataset.mm]===p,+b.dataset.mm));
+  const nx=document.getElementById('tlN');if(nx)nx.onclick=()=>{TL.i++;TL.seq=[];TL.txt='';TL.res=null;renderTrans()};
+ }
+ document.getElementById('tlX').onclick=()=>{if(TL&&TL.dir){TL=null;renderTrans()}else go('hub')};
+}
+const langBar=l=>P().langs.length>1?`<div class="row" style="justify-content:center;margin-bottom:12px">${P().langs.map(k=>`<button class="chip" data-hl="${k}" aria-pressed="${k===l}">${ln(k)}</button>`).join('')}</div>`:'';
+const bindLang=f=>app.querySelectorAll('[data-hl]').forEach(b=>b.onclick=()=>{S.hubL=b.dataset.hl;save();f()});
+
+/* ---- mock tests (written from this app's own word bank) ---- */
+let EX=null,exTick=null;
+function exPool(l,lev){
+ const D=LEVELS[l],seen=new Set(),out=[];
+ const add=(w,m)=>{const k=punct(w);if(k&&m&&!seen.has(k)&&!seen.has('m'+m)){seen.add(k);seen.add('m'+m);out.push({w:clean(w),m})}};
+ (lev?[1,2]:[0]).forEach(i=>D.lv[i]&&D.lv[i].v.forEach(v=>add(v[0],nat()==='en'?v[3]:v[2])));
+ PH.filter(p=>p.t[l]&&(lev?p.adv:!p.adv)).forEach(p=>add(p.t[l],mean(p)));
+ return out;
+}
+function exBuild(l,lev,no){
+ const r=seeded(['ex',l,lev,no].join('|')),pool=sshuf(exPool(l,lev),r),order=sshuf(PH.filter(p=>p.t[l]&&(lev?p.adv:!p.adv)&&tok(p.t[l],l).length>=3&&tok(p.t[l],l).length<=9),r);
+ let i=0;const mc=(kind,x)=>{const opts=sshuf([x,...sshuf(pool.filter(y=>y!==x),r).slice(0,3)],r);return{kind,x,opts}};
+ const q=[];for(const kind of ['listen','mean','word'])for(let k=0;k<5&&i<pool.length;k++)q.push(mc(kind,pool[i++]));
+ order.slice(0,5).forEach(p=>{const tk=tok(p.t[l],l);let o=sshuf(tk.map((_,k)=>k),r);if(o.every((k,j)=>k===j))o.reverse();q.push({kind:'order',p,tk,o})});
+ return q;
+}
+function exStop(){clearInterval(exTick);exTick=null}
+function renderExam(){
+ view='exam';renderTabs();mateShow(false);
+ if(EX)return exDraw();
+ const l=hubLang(),lv=LEVELS[l].lv,two=exPool(l,1).length>=20,lev=two?(S.exLev||0):0;
+ app.innerHTML=`<div class="wrap enter"><div class="exh">${mascot('panda')}<h2 class="bigh">${HB('Thi thử','Mock test')}</h2>${langBar(l)}<div class="row" style="justify-content:center">${[0,1].filter(i=>!i||two).map(i=>`<button class="chip" data-lv="${i}" aria-pressed="${lev===i}">${esc(lv[i].n)}</button>`).join('')}</div></div>
+ <p class="mut small" style="text-align:center">${HB('Đề luyện do web tự soạn từ kho từ của web, không phải đề thi chính thức.','Practice papers built from this app\'s word bank, not official exam papers.')}</p>
+ <div class="exl">${[1,2,3,4].map(n=>{const k=[l,lev,n].join('|'),b=(S.ex||{})[k],len=exBuild(l,lev,n).length;return `<button class="exc" data-ex="${n}"><span><b>${HB('Đề','Test')} ${esc(lv[lev].n)} ${HB('số','#')} ${n}</b><small>${len} ${HB('câu · 10 phút','questions · 10 min')}${b!=null?' · '+HB('tốt nhất ','best ')+b+'/'+len:''}</small></span><i>${n}</i></button>`}).join('')}</div></div>`;
+ bindLang(renderExam);
+ app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{S.exLev=+b.dataset.lv;save();renderExam()});
+ app.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const n=+b.dataset.ex;EX={l,key:[l,lev,n].join('|'),name:`${lv[lev].n} · ${n}`,q:exBuild(l,lev,n),i:0,a:[],seq:[],end:Date.now()+600000,done:false,said:-1};exStop();
+  exTick=setInterval(()=>{if(!EX||EX.done)return exStop();const s=Math.max(0,Math.ceil((EX.end-Date.now())/1000)),e=document.getElementById('exT');if(e)e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){exFinish();if(view==='exam')exDraw()}},500);exDraw();scrollTo(0,0)});
+}
+const exRight=(q,a)=>q.kind==='order'?!!a&&a.map(k=>q.tk[k]).join('|')===q.tk.join('|'):!!q.opts&&q.opts[a]===q.x;
+function exFinish(){
+ if(!EX||EX.done)return;EX.done=true;exStop();EX.score=EX.q.filter((q,i)=>exRight(q,EX.a[i])).length;
+ S.ex=S.ex||{};if(!(S.ex[EX.key]>=EX.score))S.ex[EX.key]=EX.score;S.xp+=EX.score*5;markActive();save();sfx('win');if(EX.score>=EX.q.length*.6)confetti(90);
+}
+function exDraw(){
+ const code=LANG[EX.l].code,n=EX.q.length;
+ if(EX.done){
+  const bad=EX.q.map((q,i)=>[q,i]).filter(([q,i])=>!exRight(q,EX.a[i]));
+  app.innerHTML=`<div class="wrap play enter"><div class="card" style="min-height:0">${mascot(EX.score>=n*.6?'panda':'pup',EX.score>=n*.6?'happy':'neutral')}<h3>${esc(EX.name)}: ${EX.score}/${n}</h3><button class="btn pri" id="exB">${HB('Về danh sách đề','Back to tests')}</button></div>
+  ${bad.length?`<h3>${HB('Xem lại câu sai','Review mistakes')}</h3>${bad.map(([q,i])=>`<div class="exrv"><b lang="${code}">${i+1}. ${esc(q.kind==='order'?clean(q.p.t[EX.l]):q.x.w)}</b><span class="mut">${esc(q.kind==='order'?mean(q.p):q.x.m)}</span></div>`).join('')}`:''}</div>`;
+  document.getElementById('exB').onclick=()=>{EX=null;renderExam();scrollTo(0,0)};return;
+ }
+ const q=EX.q[EX.i],a=EX.a[EX.i],s=Math.max(0,Math.ceil((EX.end-Date.now())/1000)),hear=canHear();
+ const title={listen:hear?HB('Nghe rồi chọn nghĩa đúng','Listen and choose the meaning'):HB('Đọc phiên bản chữ rồi chọn nghĩa','Read and choose the meaning'),mean:HB('Chọn nghĩa đúng','Choose the meaning'),word:HB('Chọn từ đúng','Choose the word'),order:HB('Sắp xếp thành câu','Put the sentence in order')}[q.kind];
+ let body;
+ if(q.kind==='order')body=`<p class="dqs">${esc(mean(q.p))}</p><div class="ordbox">${EX.seq.map(k=>`<button class="ordt" data-un="${k}" lang="${code}">${esc(q.tk[k])}</button>`).join('')||'<span class="mut small">…</span>'}</div><div class="row" style="justify-content:center;margin-top:10px">${q.o.filter(k=>!EX.seq.includes(k)).map(k=>`<button class="tile ordt" data-tk="${k}" lang="${code}">${esc(q.tk[k])}</button>`).join('')}</div>`;
+ else body=`${q.kind==='listen'&&hear?`<button class="btn pri" id="exS">${IC.spk} ${t('apListen')}</button>`:`<p class="dqs" ${q.kind==='word'?'':`lang="${code}"`}>${esc(q.kind==='word'?q.x.m:q.x.w)}</p>`}<div class="opts">${q.opts.map((o,j)=>`<button class="opt ${a===j?'sel':''}" data-o="${j}" aria-pressed="${a===j}" ${q.kind==='word'?`lang="${code}"`:''}>${'ABCD'[j]}. ${esc(q.kind==='word'?o.w:o.m)}</button>`).join('')}</div>`;
+ app.innerHTML=`<div class="wrap play"><div class="exbar"><button class="ib" id="exX" aria-label="${t('close')}">✕</button><div class="bar"><i style="width:${(EX.i+1)/n*100}%"></i></div><span class="chip">${EX.i+1}/${n}</span><span class="chip" id="exT">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span></div>
+ <h3>${title}</h3><div class="card" style="min-height:0">${body}</div>
+ <div class="acts1">${EX.i?`<button class="btn soft" id="exP">${HB('Câu trước','Back')}</button>`:''}<button class="btn pri" id="exN">${EX.i===n-1?HB('Nộp bài','Submit'):t('next')}</button></div></div>`;
+ const keep=()=>{if(q.kind==='order')EX.a[EX.i]=EX.seq.slice()},to=i=>{keep();EX.i=i;const nq=EX.q[i];EX.seq=nq.kind==='order'?(EX.a[i]||[]).slice():[];exDraw()};
+ const sp=document.getElementById('exS');if(sp){sp.onclick=()=>say(q.x.w,EX.l);if(EX.said!==EX.i){EX.said=EX.i;say(q.x.w,EX.l)}}
+ app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{EX.a[EX.i]=+b.dataset.o;sfx('tap');exDraw()});
+ app.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{EX.seq.push(+b.dataset.tk);keep();sfx('tap');exDraw()});
+ app.querySelectorAll('[data-un]').forEach(b=>b.onclick=()=>{EX.seq=EX.seq.filter(k=>k!==+b.dataset.un);keep();exDraw()});
+ const p=document.getElementById('exP');if(p)p.onclick=()=>to(EX.i-1);
+ document.getElementById('exN').onclick=()=>{if(EX.i<n-1)return to(EX.i+1);keep();const miss=EX.q.filter((_,i)=>EX.a[i]==null||EX.a[i].length===0).length;
+  if(!miss){exFinish();return exDraw()}
+  openOv(`<h2>${HB('Còn '+miss+' câu chưa làm',miss+' unanswered')}</h2><div class="acts"><button class="btn pri" id="o1">${HB('Làm tiếp','Keep going')}</button><button class="btn soft" id="o2">${HB('Vẫn nộp','Submit anyway')}</button></div>`);
+  document.getElementById('o1').onclick=closeOv;document.getElementById('o2').onclick=()=>{closeOv();exFinish();exDraw()}};
+ document.getElementById('exX').onclick=()=>{openOv(`<h2>${HB('Thoát bài thi?','Leave the test?')}</h2><div class="acts"><button class="btn pri" id="o1">${HB('Làm tiếp','Keep going')}</button><button class="btn soft" id="o2">${HB('Thoát','Leave')}</button></div>`);document.getElementById('o1').onclick=closeOv;document.getElementById('o2').onclick=()=>{closeOv();exStop();EX=null;renderExam()}};
+}
+
 /* ================= games ================= */
 function drawGame(){
  const g=game;if(!g)return;
